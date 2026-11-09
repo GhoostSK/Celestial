@@ -208,34 +208,56 @@
 
                     @if (tour.TourPlans.Any())
                     {
-                        <div class="itinerary-area">
-                            <h3>@L["Tour_Plan"]</h3>
-                            @if (!string.IsNullOrWhiteSpace(tour.PlanShortText))
-                            {
-                                <p>@tour.PlanShortText</p>
-                            }
+                        <div class="itinerary-area itinerary-head">
+                            <div class="itinerary-head-text">
+                                <h3>@L["Tour_Plan"]</h3>
+                                @if (!string.IsNullOrWhiteSpace(tour.PlanShortText))
+                                {
+                                    <p>@tour.PlanShortText</p>
+                                }
+                            </div>
+                            <button type="button" class="itinerary-toggle-all"
+                                    data-accordion="#tourPlanAccordion"
+                                    data-label-expand="@L["Tour_ExpandAll"]"
+                                    data-label-collapse="@L["Tour_CollapseAll"]">
+                                <i class="bi bi-arrows-collapse"></i>
+                                <span>@L["Tour_CollapseAll"]</span>
+                            </button>
                         </div>
                         <div class="faq-wrappaer">
                             <div class="faq-area">
                                 <div class="faq-wrap">
-                                    <div class="accordion accordion-flush" id="tourPlanAccordion">
+                                    @* روزها مستقل از هم باز و بسته می‌شوند (بدون data-bs-parent) و
+                                       به‌صورت پیش‌فرض همه باز هستند تا کل برنامه یکجا دیده شود *@
+                                    <div class="accordion accordion-flush itinerary-accordion" id="tourPlanAccordion">
                                         @for (var i = 0; i < tour.TourPlans.Count; i++)
                                         {
                                             var plan = tour.TourPlans[i];
                                             <div class="accordion-item">
                                                 <h5 class="accordion-header" id="plan-heading-@i">
-                                                    <button class="accordion-button @(i == 0 ? "" : "collapsed")" type="button"
+                                                    <button class="accordion-button" type="button"
                                                             data-bs-toggle="collapse" data-bs-target="#plan-collapse-@i"
-                                                            aria-expanded="@(i == 0 ? "true" : "false")"
+                                                            aria-expanded="true"
                                                             aria-controls="plan-collapse-@i">
-                                                        <span>@plan.PlanDayText</span>
+                                                        <span class="plan-day-badge">@(i + 1)</span>
+                                                        <span class="plan-day-title">@plan.PlanDayText</span>
                                                     </button>
                                                 </h5>
                                                 <div id="plan-collapse-@i"
-                                                     class="accordion-collapse collapse @(i == 0 ? "show" : "")"
-                                                     aria-labelledby="plan-heading-@i" data-bs-parent="#tourPlanAccordion">
+                                                     class="accordion-collapse collapse show"
+                                                     aria-labelledby="plan-heading-@i">
                                                     <div class="accordion-body">
                                                         @Html.Raw(plan.PlanText)
+
+                                                        @if (plan.PlanPicturePath.Any())
+                                                        {
+                                                            <div class="plan-gallery">
+                                                                @foreach (var picture in plan.PlanPicturePath)
+                                                                {
+                                                                    <image path="@picture" alt="@plan.PlanDayText"/>
+                                                                }
+                                                            </div>
+                                                        }
                                                     </div>
                                                 </div>
                                             </div>

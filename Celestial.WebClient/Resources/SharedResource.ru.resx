@@ -681,4 +681,13 @@
   <data name="Comment_Guest" xml:space="preserve">
     <value>Гость</value>
   </data>
+  <data name="Tour_ExpandAll" xml:space="preserve">
+    <value>Раскрыть все</value>
+  </data>
+  <data name="Tour_CollapseAll" xml:space="preserve">
+    <value>Свернуть все</value>
+  </data>
+  <data name="Tour_PlanDayCount" xml:space="preserve">
+    <value>{0} дней</value>
+  </data>
 </root>

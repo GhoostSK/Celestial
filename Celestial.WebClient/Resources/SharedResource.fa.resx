@@ -681,4 +681,13 @@
   <data name="Comment_Guest" xml:space="preserve">
     <value>کاربر مهمان</value>
   </data>
+  <data name="Tour_ExpandAll" xml:space="preserve">
+    <value>باز کردن همه</value>
+  </data>
+  <data name="Tour_CollapseAll" xml:space="preserve">
+    <value>بستن همه</value>
+  </data>
+  <data name="Tour_PlanDayCount" xml:space="preserve">
+    <value>{0} روز</value>
+  </data>
 </root>

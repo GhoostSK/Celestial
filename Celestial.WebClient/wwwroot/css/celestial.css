@@ -65,6 +65,104 @@ html[dir="ltr"] button, html[dir="ltr"] input, html[dir="ltr"] textarea, html[di
 }
 
 /* ---------------------------------------------------------------
+ * برنامه‌ی سفر: سرتیتر با دکمه‌ی «باز/بستن همه» و آکاردئون روزها
+ * ------------------------------------------------------------- */
+.itinerary-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.itinerary-head .itinerary-head-text {
+    flex: 1 1 260px;
+}
+
+.itinerary-head .itinerary-head-text p {
+    margin-bottom: 0;
+}
+
+.itinerary-toggle-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid #dfebd6;
+    background: #f6f8f4;
+    color: #4da627;
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease;
+}
+
+.itinerary-toggle-all:hover {
+    background: #4da627;
+    border-color: #4da627;
+    color: #fff;
+}
+
+.itinerary-toggle-all i {
+    font-size: 15px;
+}
+
+/* شماره‌ی روز، کنار عنوان هر مرحله */
+.itinerary-accordion .plan-day-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    margin-inline-end: 12px;
+    border-radius: 50%;
+    background: #4da627;
+    /* قالب برای span داخل دکمه رنگ خاکستری تعیین کرده است */
+    color: #fff !important;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.itinerary-accordion .accordion-button.collapsed .plan-day-badge {
+    background: #e9efe4;
+    color: #4da627 !important;
+}
+
+.itinerary-accordion .plan-day-title {
+    text-align: start;
+}
+
+/*
+ * نشانگر باز/بسته‌ی قالب از یک نسخه‌ی دیگر فونت آیکون کد گرفته و وارونه
+ * نمایش داده می‌شد (روی مرحله‌ی باز، علامت +). اینجا با کدهای درست
+ * همین نسخه‌ی Bootstrap Icons جایگزین می‌شود.
+ */
+.itinerary-accordion .accordion-button::after {
+    content: "\f63b" !important; /* dash-lg : باز است */
+}
+
+.itinerary-accordion .accordion-button.collapsed::after {
+    content: "\f64d" !important; /* plus-lg : بسته است */
+}
+
+/* تصاویر هر روز از برنامه */
+.plan-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.plan-gallery img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* ---------------------------------------------------------------
  * بخش حمل‌ونقل تور: کارت پرواز اصلی + نقشه‌ی مسیر (road map)
  * از ویژگی‌های منطقی CSS استفاده شده تا در فارسی/عربی (RTL) و
  * انگلیسی/روسی (LTR) بدون کد اضافه درست بچرخد.
