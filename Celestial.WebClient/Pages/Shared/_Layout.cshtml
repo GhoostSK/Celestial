@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="~/css/daterangepicker.css">
     <link rel="stylesheet" href="~/css/select2.css">
     <link rel="stylesheet" href="~/css/main.css">
-    <link rel="stylesheet" href="~/css/celestial.css">
+    <link rel="stylesheet" href="~/css/celestial.css" asp-append-version="true">
     <title>@(ViewData["Title"] != null ? $"{ViewData["Title"]} | Celestial" : "Celestial - Travel Agency and Tour Booking Platform")</title>
     <link rel="icon" href="~/images/tourpeak-small.svg">
     @await RenderSectionAsync("Meta", false)
@@ -513,7 +513,7 @@
     <!-- GSAP  JS -->
     <script src="~/js/gsap.min.js"></script>
     <script src="~/js/main.js"></script>
-    <script src="~/js/celestial.js"></script>
+    <script src="~/js/celestial.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 

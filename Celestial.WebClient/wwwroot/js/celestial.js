@@ -77,6 +77,6 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('.itinerary-toggle-all').forEach(setupToggleAll);
+        document.querySelectorAll('.cl-toggle-all').forEach(setupToggleAll);
     });
 })();

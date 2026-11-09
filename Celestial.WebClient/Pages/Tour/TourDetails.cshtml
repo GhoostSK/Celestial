@@ -216,7 +216,7 @@
                                     <p>@tour.PlanShortText</p>
                                 }
                             </div>
-                            <button type="button" class="itinerary-toggle-all"
+                            <button type="button" class="cl-toggle-all"
                                     data-accordion="#tourPlanAccordion"
                                     data-label-expand="@L["Tour_ExpandAll"]"
                                     data-label-collapse="@L["Tour_CollapseAll"]">
@@ -229,7 +229,7 @@
                                 <div class="faq-wrap">
                                     @* روزها مستقل از هم باز و بسته می‌شوند (بدون data-bs-parent) و
                                        به‌صورت پیش‌فرض همه باز هستند تا کل برنامه یکجا دیده شود *@
-                                    <div class="accordion accordion-flush itinerary-accordion" id="tourPlanAccordion">
+                                    <div class="accordion accordion-flush itinerary-accordion cl-accordion" id="tourPlanAccordion">
                                         @for (var i = 0; i < tour.TourPlans.Count; i++)
                                         {
                                             var plan = tour.TourPlans[i];

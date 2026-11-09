@@ -37,6 +37,16 @@
                 <div class="section-title">
                     <h2>@L["Faq_Title"]</h2>
                     <p>@L["Faq_Subtitle"]</p>
+                    @if (!Model.Faqs.HasError && Model.Faqs.Items.Any())
+                    {
+                        <button type="button" class="cl-toggle-all mt-3"
+                                data-accordion="#faqAccordion"
+                                data-label-expand="@L["Tour_ExpandAll"]"
+                                data-label-collapse="@L["Tour_CollapseAll"]">
+                            <i class="bi bi-arrows-collapse"></i>
+                            <span>@L["Tour_CollapseAll"]</span>
+                        </button>
+                    }
                 </div>
             </div>
         </div>
@@ -54,22 +64,23 @@
                 {
                     <div class="faq-area">
                         <div class="faq-wrap style-2">
-                            <div class="accordion accordion-flush" id="faqAccordion">
-                                @for (var i = 0; i < Model.Faqs.Items.Count; i++)
+                            @* پرسش‌ها مستقل از هم باز و بسته می‌شوند (بدون data-bs-parent)
+                               و به‌صورت پیش‌فرض همه باز هستند؛ دکمه‌ی بالای صفحه همه را می‌بندد *@
+                            <div class="accordion accordion-flush cl-accordion" id="faqAccordion">
+                                @foreach (var faq in Model.Faqs.Items)
                                 {
-                                    var faq = Model.Faqs.Items[i];
                                     <div class="accordion-item">
                                         <h5 class="accordion-header" id="faq-heading-@faq.Id">
-                                            <button class="accordion-button @(i == 0 ? "" : "collapsed")" type="button"
+                                            <button class="accordion-button" type="button"
                                                     data-bs-toggle="collapse" data-bs-target="#faq-collapse-@faq.Id"
-                                                    aria-expanded="@(i == 0 ? "true" : "false")"
+                                                    aria-expanded="true"
                                                     aria-controls="faq-collapse-@faq.Id">
                                                 @faq.Question
                                             </button>
                                         </h5>
                                         <div id="faq-collapse-@faq.Id"
-                                             class="accordion-collapse collapse @(i == 0 ? "show" : "")"
-                                             aria-labelledby="faq-heading-@faq.Id" data-bs-parent="#faqAccordion">
+                                             class="accordion-collapse collapse show"
+                                             aria-labelledby="faq-heading-@faq.Id">
                                             <div class="accordion-body">
                                                 @Html.Raw(faq.Answer)
                                             </div>

@@ -83,7 +83,7 @@ html[dir="ltr"] button, html[dir="ltr"] input, html[dir="ltr"] textarea, html[di
     margin-bottom: 0;
 }
 
-.itinerary-toggle-all {
+.cl-toggle-all {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -98,13 +98,13 @@ html[dir="ltr"] button, html[dir="ltr"] input, html[dir="ltr"] textarea, html[di
     transition: background .2s ease, color .2s ease;
 }
 
-.itinerary-toggle-all:hover {
+.cl-toggle-all:hover {
     background: #4da627;
     border-color: #4da627;
     color: #fff;
 }
 
-.itinerary-toggle-all i {
+.cl-toggle-all i {
     font-size: 15px;
 }
 
@@ -139,11 +139,11 @@ html[dir="ltr"] button, html[dir="ltr"] input, html[dir="ltr"] textarea, html[di
  * نمایش داده می‌شد (روی مرحله‌ی باز، علامت +). اینجا با کدهای درست
  * همین نسخه‌ی Bootstrap Icons جایگزین می‌شود.
  */
-.itinerary-accordion .accordion-button::after {
+.cl-accordion .accordion-button::after {
     content: "\f63b" !important; /* dash-lg : باز است */
 }
 
-.itinerary-accordion .accordion-button.collapsed::after {
+.cl-accordion .accordion-button.collapsed::after {
     content: "\f64d" !important; /* plus-lg : بسته است */
 }
 
