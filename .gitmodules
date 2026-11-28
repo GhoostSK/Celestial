@@ -1,0 +1,4 @@
+[submodule "Celestial.Pckages"]
+	path = Celestial.Pckages
+	url = https://github.com/GhoostSK/Celestial-Package.git
+	branch = master
