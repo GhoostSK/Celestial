@@ -1,0 +1,38 @@
+    <div class="modal login-modal" id="user-login" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-clode-btn" data-bs-dismiss="modal"></div>
+                <div class="modal-header">
+                    <img src="~/images/login-modal-header-img.jpg" alt="">
+                </div>
+                <div class="modal-body">
+                    <div class="login-registration-form">
+                        <div class="form-title">
+                            <h2>@L["Account_LoginTitle"]</h2>
+                            <p>@L["Account_LoginSubtitle"]</p>
+                        </div>
+                        <form method="post" asp-page="/Account/Login"
+                              asp-route-returnUrl="@Context.Request.Path">
+                            <div class="form-inner mb-20">
+                                <input type="text" name="Input.UserName" placeholder="@L["Account_UserName"]">
+                            </div>
+                            <div class="form-inner mb-20">
+                                <input type="password" name="Input.Password" placeholder="@L["Account_Password"]"
+                                       id="password" class="form-control">
+                                <i class="toggle-password bi bi-eye-slash"></i>
+                            </div>
+
+                            <button type="submit" class="login-btn mb-25">@L["Action_Login"]</button>
+
+                            <div class="divider">
+                                <span>@L["Common_Or"]</span>
+                            </div>
+                            <a asp-page="/Account/Register" class="view-btn three d-inline-block">
+                                <span>@L["Action_Register"]</span>
+                            </a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

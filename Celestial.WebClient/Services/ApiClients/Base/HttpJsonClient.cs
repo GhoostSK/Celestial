@@ -51,20 +51,37 @@ public class HttpJsonClient(HttpClient http, IUserSessionService userSession)
         });
     }
 
+    /// <summary>درخواست PUT برای اندپوینت‌هایی که فقط یک پیام متنی برمی‌گردانند.</summary>
+    public async Task<ApiMessageResDto> PutForMessageAsync<TRequest>(string url, TRequest data)
+    {
+        return await SendForMessageAsync(HttpMethod.Put, url,
+            JsonContent.Create(data, options: JsonOptions));
+    }
+
+    /// <summary>درخواست DELETE؛ پارامترها معمولاً در Query ارسال می‌شوند.</summary>
+    public async Task<ApiMessageResDto> DeleteForMessageAsync(string url)
+    {
+        return await SendForMessageAsync(HttpMethod.Delete, url, null);
+    }
+
     /// <summary>
     ///     برای اندپوینت‌هایی که در پاسخ موفق فقط یک رشته برمی‌گردانند
     ///     (مثل ثبت‌نام و تأیید شماره تلفن) و قابل نگاشت به مدل نیستند.
     /// </summary>
     public async Task<ApiMessageResDto> PostForMessageAsync<TRequest>(string url, TRequest data)
     {
+        return await SendForMessageAsync(HttpMethod.Post, url,
+            JsonContent.Create(data, options: JsonOptions));
+    }
+
+    /// <summary>هسته‌ی مشترک درخواست‌هایی که پاسخ‌شان یک پیام متنی است.</summary>
+    private async Task<ApiMessageResDto> SendForMessageAsync(HttpMethod method, string url, HttpContent? content)
+    {
         HttpResponseMessage response;
 
         try
         {
-            using var request = new HttpRequestMessage(HttpMethod.Post, url)
-            {
-                Content = JsonContent.Create(data, options: JsonOptions)
-            };
+            using var request = new HttpRequestMessage(method, url) { Content = content };
             await AuthorizeAsync(request);
 
             response = await http.SendAsync(request);

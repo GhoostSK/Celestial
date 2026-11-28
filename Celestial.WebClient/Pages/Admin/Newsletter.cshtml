@@ -1,0 +1,85 @@
+@page
+@using System.Globalization
+@model Celestial.WebClient.Pages.Admin.NewsletterModel
+@{
+    ViewData["Title"] = L["Admin_Newsletter"];
+    ViewData["Subtitle"] = L["Admin_NewsletterSubtitle"];
+}
+
+<partial name="_AdminStatus" model="Model"/>
+
+<div class="ad-card">
+    <div class="ad-card-head">
+        <h2>@L["Admin_Subscribers"]</h2>
+        <div class="ad-card-tools">
+            <div class="ad-toggle">
+                <a class="@(Model.OnlyActive ? "" : "active")" asp-page="/Admin/Newsletter"
+                   asp-route-onlyActive="false">@L["Admin_All"]</a>
+                <a class="@(Model.OnlyActive ? "active" : "")" asp-page="/Admin/Newsletter"
+                   asp-route-onlyActive="true">@L["Admin_OnlyActive"]</a>
+            </div>
+            <span class="ad-cell-sub">@L["Admin_TotalRecords"]: @Model.Pagination.TotalRecords.ToString("N0", CultureInfo.CurrentUICulture)</span>
+        </div>
+    </div>
+
+    @if (Model.Items.Count == 0)
+    {
+        <div class="ad-empty"><i class="bi bi-send"></i>@L["Admin_NoSubscribers"]</div>
+    }
+    else
+    {
+        <div class="ad-table-wrap">
+            <table class="ad-table">
+                <thead>
+                <tr>
+                    <th>@L["Admin_Email"]</th>
+                    <th>@L["Admin_Language"]</th>
+                    <th>@L["Admin_Status"]</th>
+                    <th>@L["Admin_Date"]</th>
+                    <th>@L["Admin_Actions"]</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td class="ad-cell-title">@item.Email</td>
+                        <td class="ad-cell-sub">@item.Language</td>
+                        <td>
+                            @if (item.IsActive)
+                            {
+                                <span class="ad-badge is-confirmed">@L["Admin_Active"]</span>
+                            }
+                            else
+                            {
+                                <span class="ad-badge is-cancelled">@L["Admin_Unsubscribed"]</span>
+                            }
+                        </td>
+                        <td class="ad-cell-sub">@item.CreatedAt.ToLocalizedDateString()</td>
+                        <td>
+                            @if (item.IsActive)
+                            {
+                                <form method="post" asp-page-handler="Remove" data-confirm="@L["Admin_ConfirmUnsubscribe"]">
+                                    <input type="hidden" name="email" value="@item.Email"/>
+                                    <input type="hidden" name="onlyActive" value="@Model.OnlyActive.ToString().ToLowerInvariant()"/>
+                                    <input type="hidden" name="pageNumber" value="@Model.Pagination.CurrentPage"/>
+                                    <button type="submit" class="ad-btn ad-btn-ghost ad-btn-sm" title="@L["Admin_Unsubscribe"]">
+                                        <i class="bi bi-person-dash"></i>
+                                    </button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+
+        <partial name="_AdminPager" model="@(new AdminPagerModel
+                                           {
+                                               Pagination = Model.Pagination,
+                                               PageName = "/Admin/Newsletter",
+                                               RouteValues = Model.FilterRouteValues
+                                           })"/>
+    }
+</div>

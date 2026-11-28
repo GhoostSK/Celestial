@@ -9,13 +9,16 @@ namespace Celestial.Agency.web.Pages;
 public class IndexModel(
     ITourService tourService,
     IHotelService hotelService,
-    IBlogService blogService) : PageModel
+    IBlogService blogService,
+    IVisaService visaService) : PageModel
 {
     private const int SectionItemCount = 6;
 
     public GetFeaturedTourListResDto FeaturedTours { get; private set; } = new();
     public GetHotelListResDto Hotels { get; private set; } = new();
     public GetLatestBlogListResDto LatestBlogs { get; private set; } = new();
+
+    public GetVisaListResDto Visas { get; private set; } = new();
 
     public string CurrentLanguage { get; private set; } = GetCurrentLang.Execute();
 
@@ -40,6 +43,13 @@ public class IndexModel(
         {
             Language = CurrentLanguage,
             Count = SectionItemCount
+        });
+
+        Visas = await visaService.GetVisaListAsync(new GetVisaListReqDto
+        {
+            Language = CurrentLanguage,
+            PageNumber = 1,
+            PageSize = SectionItemCount
         });
 
         return Page();

@@ -99,3 +99,11 @@ public enum BookingStatus
     Cancelled = 3,
     Rejected = 4
 }
+
+/// <summary>گروه موجودیتی که نظر برای آن ثبت شده است.</summary>
+public enum CommentKeyGroupType
+{
+    Blog,
+    Hotel,
+    Tour
+}

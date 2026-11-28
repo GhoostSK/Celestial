@@ -421,3 +421,55 @@ html[dir="ltr"] .leg-route .leg-path i {
 .visa-card.is-inactive {
     opacity: .6;
 }
+
+/*
+ * اسلایدر مقصدهای صفحه‌ی نخست حالا تصویر واقعی تورها را نشان می‌دهد؛ این تصویرها
+ * نسبت ابعاد ثابتی ندارند، بنابراین کارت باید ارتفاع مشخص داشته باشد تا طرح قالب
+ * (کارت عمودی) حفظ شود.
+ */
+.banner-slider-three .tourist-card .tourist-image {
+    overflow: hidden;
+    border-radius: 200px 200px 16px 16px;
+}
+
+.banner-slider-three .tourist-card .tourist-image img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 991.98px) {
+    .banner-slider-three .tourist-card .tourist-image img {
+        height: 340px;
+    }
+}
+
+/* کارت ویزای صفحه‌ی نخست هم از تصویر واقعی ویزا استفاده می‌کند */
+.visa-card-three .visa-card-img-wrap img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+/* نشان کشور روی کارت ویزا، جایگزین نشان تزئینی قالب */
+.visa-card-three .visa-card-img-wrap .batch {
+    position: absolute;
+    inset-block-start: 16px;
+    inset-inline-start: 16px;
+    background: #fff;
+    border: 2px solid #4DA627;
+    border-radius: 6px;
+    padding: 4px 14px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* کارت مقاله‌های صفحه‌ی «درباره ما» */
+.blog-card-three .blog-card-img-wrap img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}

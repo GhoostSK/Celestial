@@ -1,0 +1,164 @@
+@page
+@model Celestial.WebClient.Pages.Admin.FaqsModel
+@{
+    ViewData["Title"] = L["Admin_Faqs"];
+    ViewData["Subtitle"] = L["Admin_FaqsSubtitle"];
+
+    var isEditing = Model.Input.Id > 0;
+
+    var languageNames = new Dictionary<string, string>
+    {
+        ["fa"] = "فارسی",
+        ["en"] = "English",
+        ["ar"] = "العربية",
+        ["ru"] = "Русский"
+    };
+}
+
+<partial name="_AdminStatus" model="Model"/>
+
+<div class="row g-3">
+    <div class="col-12 col-xl-5">
+        <div class="ad-card">
+            <div class="ad-card-head">
+                <h2>@(isEditing ? L["Admin_EditFaq"] : L["Admin_AddFaq"])</h2>
+                @if (isEditing)
+                {
+                    <div class="ad-card-tools">
+                        <a class="ad-btn ad-btn-ghost ad-btn-sm" asp-page="/Admin/Faqs">@L["Admin_Cancel"]</a>
+                    </div>
+                }
+            </div>
+
+            <form method="post" asp-page-handler="Save" class="ad-card-body">
+                <input type="hidden" asp-for="Input.Id"/>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-6">
+                        <label class="ad-label" asp-for="Input.DisplayOrder">@L["Admin_DisplayOrder"]</label>
+                        <input class="form-control" type="number" min="1" asp-for="Input.DisplayOrder"/>
+                    </div>
+                    <div class="col-6 d-flex align-items-end">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" asp-for="Input.Published"/>
+                            <label class="form-check-label" asp-for="Input.Published">@L["Admin_Published"]</label>
+                        </div>
+                    </div>
+                </div>
+
+                <ul class="nav nav-tabs mb-3" role="tablist">
+                    @for (var index = 0; index < Model.Input.LocalizedProperty.Count; index++)
+                    {
+                        var language = Model.Input.LocalizedProperty[index].Language;
+                        var isCurrent = language == Model.CurrentLanguage;
+
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link @(isCurrent ? "active" : "")" type="button"
+                                    data-bs-toggle="tab" data-bs-target="#faq-lang-@language" role="tab">
+                                @(languageNames.TryGetValue(language, out var name) ? name : language)
+                            </button>
+                        </li>
+                    }
+                </ul>
+
+                <div class="tab-content">
+                    @for (var index = 0; index < Model.Input.LocalizedProperty.Count; index++)
+                    {
+                        var item = Model.Input.LocalizedProperty[index];
+                        var isCurrent = item.Language == Model.CurrentLanguage;
+                        var isRtlLanguage = item.Language is "fa" or "ar";
+
+                        <div class="tab-pane fade @(isCurrent ? "show active" : "")" id="faq-lang-@item.Language"
+                             role="tabpanel">
+                            <input type="hidden" asp-for="Input.LocalizedProperty[index].Language"/>
+
+                            <div class="mb-3">
+                                <label class="ad-label" asp-for="Input.LocalizedProperty[index].Question">@L["Faq_Question"]</label>
+                                <input class="form-control" dir="@(isRtlLanguage ? "rtl" : "ltr")"
+                                       asp-for="Input.LocalizedProperty[index].Question"/>
+                            </div>
+                            <div>
+                                <label class="ad-label" asp-for="Input.LocalizedProperty[index].Answer">@L["Faq_Answer"]</label>
+                                <textarea class="form-control" rows="4" dir="@(isRtlLanguage ? "rtl" : "ltr")"
+                                          asp-for="Input.LocalizedProperty[index].Answer"></textarea>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <p class="ad-cell-sub mt-3 mb-0">@L["Admin_FaqLanguageHint"]</p>
+
+                <button type="submit" class="ad-btn mt-3">
+                    <i class="bi bi-save"></i> @(isEditing ? L["Admin_SaveChanges"] : L["Admin_Add"])
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-12 col-xl-7">
+        <div class="ad-card">
+            <div class="ad-card-head">
+                <h2>@L["Admin_Faqs"]</h2>
+                <div class="ad-card-tools">
+                    <span class="ad-cell-sub">@L["Admin_TotalRecords"]: @Model.Items.Count</span>
+                </div>
+            </div>
+
+            @if (Model.Items.Count == 0)
+            {
+                <div class="ad-empty"><i class="bi bi-patch-question"></i>@L["Admin_NoFaqs"]</div>
+            }
+            else
+            {
+                <div class="ad-table-wrap">
+                    <table class="ad-table">
+                        <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>@L["Faq_Question"]</th>
+                            <th>@L["Admin_Status"]</th>
+                            <th>@L["Admin_Actions"]</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var faq in Model.Items)
+                        {
+                            <tr>
+                                <td class="ad-cell-sub">@faq.DisplayOrder</td>
+                                <td>
+                                    <div class="ad-cell-title">@faq.Question</div>
+                                    <div class="ad-cell-sub">@faq.Answer.ToPlainText()</div>
+                                </td>
+                                <td>
+                                    @if (faq.Published)
+                                    {
+                                        <span class="ad-badge is-confirmed">@L["Admin_Published"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="ad-badge is-cancelled">@L["Admin_Draft"]</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="d-flex gap-1">
+                                        <a class="ad-btn ad-btn-outline ad-btn-sm" asp-page="/Admin/Faqs"
+                                           asp-route-editId="@faq.Id" title="@L["Admin_Edit"]">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <form method="post" asp-page-handler="Remove" data-confirm="@L["Admin_ConfirmDelete"]">
+                                            <input type="hidden" name="id" value="@faq.Id"/>
+                                            <button type="submit" class="ad-btn ad-btn-ghost ad-btn-sm" title="@L["Admin_Delete"]">
+                                                <i class="bi bi-trash3"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

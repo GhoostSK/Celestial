@@ -1,0 +1,67 @@
+@page
+@using System.Globalization
+@model Celestial.WebClient.Pages.Admin.VisasModel
+@{
+    ViewData["Title"] = L["Admin_Visas"];
+    ViewData["Subtitle"] = L["Admin_VisasSubtitle"];
+}
+
+<partial name="_AdminStatus" model="Model"/>
+
+<div class="ad-card">
+    <div class="ad-card-head">
+        <h2>@L["Admin_Visas"]</h2>
+        <div class="ad-card-tools">
+            <span class="ad-cell-sub">@L["Admin_TotalRecords"]: @Model.Items.Count.ToString("N0", CultureInfo.CurrentUICulture)</span>
+        </div>
+    </div>
+
+    @if (Model.Items.Count == 0)
+    {
+        <div class="ad-empty"><i class="bi bi-passport"></i>@L["Admin_NoVisas"]</div>
+    }
+    else
+    {
+        <div class="ad-table-wrap">
+            <table class="ad-table">
+                <thead>
+                <tr>
+                    <th>@L["Admin_Name"]</th>
+                    <th>@L["Visa_Country"]</th>
+                    <th>@L["Visa_Issuer"]</th>
+                    <th>@L["Visa_IssueDate"]</th>
+                    <th>@L["Admin_Status"]</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var visa in Model.Items)
+                {
+                    <tr>
+                        <td class="ad-cell-title">@visa.Name</td>
+                        <td class="ad-cell-sub">@(string.IsNullOrWhiteSpace(visa.Country) ? "—" : visa.Country)</td>
+                        <td class="ad-cell-sub">@L.Enum(visa.VisaIssuer)</td>
+                        <td class="ad-cell-sub">@visa.IssueDate @L.Plural(visa.IssueDate, "Common_Day", "Common_Days")</td>
+                        <td>
+                            @if (visa.Status)
+                            {
+                                <span class="ad-badge is-confirmed">@L["Admin_Active"]</span>
+                            }
+                            else
+                            {
+                                <span class="ad-badge is-cancelled">@L["Admin_Inactive"]</span>
+                            }
+                        </td>
+                        <td>
+                            <a class="ad-btn ad-btn-outline ad-btn-sm" target="_blank"
+                               asp-page="/Visa/VisaDetails" asp-route-slug="@visa.Slug" title="@L["Admin_ViewOnSite"]">
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -56,6 +56,53 @@ public sealed class TourBookingRepository(MainDbContext dbContext)
             .SumAsync(p => p.PassengerCount, cancellationToken);
     }
 
+    public async Task<TourBookingSummary> GetBookingSummary(int monthsBack, CancellationToken cancellationToken)
+    {
+        var query = TableNoTracking.Where(p => !p.IsDeleted);
+
+        var summary = new TourBookingSummary
+        {
+            TotalBookings = await query.CountAsync(cancellationToken),
+            TotalPassengers = await query.SumAsync(p => (int?)p.PassengerCount, cancellationToken) ?? 0,
+            TotalRevenue = await query.SumAsync(p => (decimal?)p.TotalPrice, cancellationToken) ?? 0,
+            ConfirmedRevenue = await query
+                .Where(p => p.BookingStatus == BookingStatus.Confirmed)
+                .SumAsync(p => (decimal?)p.TotalPrice, cancellationToken) ?? 0,
+            StatusCounts = await query
+                .GroupBy(p => p.BookingStatus)
+                .Select(g => new TourBookingStatusCount { BookingStatus = g.Key, Count = g.Count() })
+                .ToListAsync(cancellationToken)
+        };
+
+        // روند ماهانه: از ابتدای ماهِ «monthsBack - 1» ماه پیش تا امروز
+        var firstDay = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1, 0, 0, 0, DateTimeKind.Utc)
+            .AddMonths(-(monthsBack - 1));
+
+        var points = await query
+            .Where(p => p.CreatedAt >= firstDay)
+            .GroupBy(p => new { p.CreatedAt.Year, p.CreatedAt.Month })
+            .Select(g => new TourBookingMonthlyPoint
+            {
+                Year = g.Key.Year,
+                Month = g.Key.Month,
+                Count = g.Count(),
+                Revenue = g.Sum(p => p.TotalPrice)
+            })
+            .ToListAsync(cancellationToken);
+
+        // ماه‌های بدون رزرو هم باید در نمودار صفر نشان داده شوند
+        for (var i = 0; i < monthsBack; i++)
+        {
+            var month = firstDay.AddMonths(i);
+            var point = points.FirstOrDefault(p => p.Year == month.Year && p.Month == month.Month)
+                        ?? new TourBookingMonthlyPoint { Year = month.Year, Month = month.Month };
+
+            summary.MonthlyTrend.Add(point);
+        }
+
+        return summary;
+    }
+
     public async Task<string> GenerateUniqueBookingCodeAsync(CancellationToken cancellationToken)
     {
         string code;

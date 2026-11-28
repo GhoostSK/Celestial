@@ -12,4 +12,6 @@ public interface IVisaService : IRepositoryEF<Model.Visa.Visa>, IScopeLifetime
         CancellationToken cancellationToken = default);
 
     public Task<Model.Visa.Visa?> GetVisaById(long tourId, CancellationToken cancellationToken);
+
+    public Task<int> GetVisaCount(CancellationToken cancellationToken);
 }

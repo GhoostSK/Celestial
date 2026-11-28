@@ -125,7 +125,22 @@ app.Use(async (context, next) =>
         // کوئری‌استرینگ باید حفظ شود؛ در غیر این صورت فیلترها و شماره‌ی صفحه از بین می‌رفت
         var safePath = "/" + string.Join("/", newSegments) + context.Request.QueryString;
 
-        context.Response.Redirect(safePath, false);
+        // برای GET یک ریدایرکت معمولی کافی است، اما POST با کد 302 در مرورگر به GET
+        // تبدیل می‌شد و بدنه‌ی فرم از بین می‌رفت؛ بنابراین برای بقیه‌ی متدها 307
+        // (Temporary Redirect) فرستاده می‌شود که متد و بدنه را حفظ می‌کند.
+        var isSafeMethod = HttpMethods.IsGet(context.Request.Method)
+                           || HttpMethods.IsHead(context.Request.Method);
+
+        if (isSafeMethod)
+        {
+            context.Response.Redirect(safePath, false);
+        }
+        else
+        {
+            context.Response.StatusCode = StatusCodes.Status307TemporaryRedirect;
+            context.Response.Headers.Location = safePath;
+        }
+
         return;
     }
 

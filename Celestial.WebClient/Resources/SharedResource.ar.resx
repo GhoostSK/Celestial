@@ -690,4 +690,622 @@
   <data name="Tour_PlanDayCount" xml:space="preserve">
     <value>{0} أيام</value>
   </data>
+  <data name="Admin_Actions" xml:space="preserve">
+    <value>الإجراءات</value>
+  </data>
+  <data name="Admin_Active" xml:space="preserve">
+    <value>نشط</value>
+  </data>
+  <data name="Admin_Add" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="Admin_AddFaq" xml:space="preserve">
+    <value>سؤال جديد</value>
+  </data>
+  <data name="Admin_All" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="Admin_AllStatuses" xml:space="preserve">
+    <value>كل الحالات</value>
+  </data>
+  <data name="Admin_Amount" xml:space="preserve">
+    <value>المبلغ</value>
+  </data>
+  <data name="Admin_Author" xml:space="preserve">
+    <value>الكاتب</value>
+  </data>
+  <data name="Admin_Blogs" xml:space="preserve">
+    <value>المقالات</value>
+  </data>
+  <data name="Admin_BlogsSubtitle" xml:space="preserve">
+    <value>المقالات المنشورة وكتّابها</value>
+  </data>
+  <data name="Admin_BookingCode" xml:space="preserve">
+    <value>رمز الحجز</value>
+  </data>
+  <data name="Admin_BookingCount" xml:space="preserve">
+    <value>عدد الحجوزات</value>
+  </data>
+  <data name="Admin_BookingStatusShare" xml:space="preserve">
+    <value>الحجوزات حسب الحالة</value>
+  </data>
+  <data name="Admin_BookingStatusUpdated" xml:space="preserve">
+    <value>تم تحديث حالة الحجز.</value>
+  </data>
+  <data name="Admin_BookingTrend" xml:space="preserve">
+    <value>اتجاه الحجوزات</value>
+  </data>
+  <data name="Admin_Bookings" xml:space="preserve">
+    <value>الحجوزات</value>
+  </data>
+  <data name="Admin_BookingsSubtitle" xml:space="preserve">
+    <value>راجع الحجوزات وغيّر حالتها</value>
+  </data>
+  <data name="Admin_Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Admin_Category" xml:space="preserve">
+    <value>التصنيف</value>
+  </data>
+  <data name="Admin_CommentConfirmed" xml:space="preserve">
+    <value>تمت الموافقة على التعليق.</value>
+  </data>
+  <data name="Admin_CommentRemoved" xml:space="preserve">
+    <value>تم حذف التعليق.</value>
+  </data>
+  <data name="Admin_Comments" xml:space="preserve">
+    <value>التعليقات</value>
+  </data>
+  <data name="Admin_CommentsSubtitle" xml:space="preserve">
+    <value>وافق على تعليقات الزوار أو ارفضها</value>
+  </data>
+  <data name="Admin_Confirm" xml:space="preserve">
+    <value>موافقة</value>
+  </data>
+  <data name="Admin_ConfirmDelete" xml:space="preserve">
+    <value>سيتم حذف هذا العنصر. هل تريد المتابعة؟</value>
+  </data>
+  <data name="Admin_ConfirmUnsubscribe" xml:space="preserve">
+    <value>سيتم إلغاء اشتراك هذا المشترك. هل تريد المتابعة؟</value>
+  </data>
+  <data name="Admin_Confirmed" xml:space="preserve">
+    <value>مُعتمد</value>
+  </data>
+  <data name="Admin_ConfirmedRevenue" xml:space="preserve">
+    <value>الإيرادات المعتمدة</value>
+  </data>
+  <data name="Admin_ContentOverview" xml:space="preserve">
+    <value>نظرة عامة على المحتوى</value>
+  </data>
+  <data name="Admin_Customer" xml:space="preserve">
+    <value>العميل</value>
+  </data>
+  <data name="Admin_Dashboard" xml:space="preserve">
+    <value>لوحة التحكم</value>
+  </data>
+  <data name="Admin_DashboardSubtitle" xml:space="preserve">
+    <value>نظرة سريعة على وكالتك</value>
+  </data>
+  <data name="Admin_Date" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="Admin_Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Admin_Destination" xml:space="preserve">
+    <value>الوجهة</value>
+  </data>
+  <data name="Admin_DisplayOrder" xml:space="preserve">
+    <value>ترتيب العرض</value>
+  </data>
+  <data name="Admin_Draft" xml:space="preserve">
+    <value>مسودة</value>
+  </data>
+  <data name="Admin_Edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="Admin_EditFaq" xml:space="preserve">
+    <value>تعديل السؤال</value>
+  </data>
+  <data name="Admin_FaqContentRequired" xml:space="preserve">
+    <value>املأ السؤال والجواب لِلغة واحدة على الأقل.</value>
+  </data>
+  <data name="Admin_FaqLanguageHint" xml:space="preserve">
+    <value>اللغات الفارغة لا يتم حفظها. القائمة أدناه تعرض اللغة الحالية فقط.</value>
+  </data>
+  <data name="Admin_FaqRemoved" xml:space="preserve">
+    <value>تم حذف السؤال.</value>
+  </data>
+  <data name="Admin_FaqSaved" xml:space="preserve">
+    <value>تم حفظ السؤال.</value>
+  </data>
+  <data name="Admin_Faqs" xml:space="preserve">
+    <value>الأسئلة الشائعة</value>
+  </data>
+  <data name="Admin_FaqsSubtitle" xml:space="preserve">
+    <value>أدر الأسئلة في اللغات الأربع</value>
+  </data>
+  <data name="Admin_Filter" xml:space="preserve">
+    <value>تصفية</value>
+  </data>
+  <data name="Admin_Hotels" xml:space="preserve">
+    <value>الفنادق</value>
+  </data>
+  <data name="Admin_HotelsSubtitle" xml:space="preserve">
+    <value>الفنادق المعروضة على الموقع</value>
+  </data>
+  <data name="Admin_Inactive" xml:space="preserve">
+    <value>غير نشط</value>
+  </data>
+  <data name="Admin_IsReply" xml:space="preserve">
+    <value>رد على تعليق آخر</value>
+  </data>
+  <data name="Admin_Language" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Admin_Likes" xml:space="preserve">
+    <value>الإعجابات</value>
+  </data>
+  <data name="Admin_LoadFailed" xml:space="preserve">
+    <value>تعذّر تحميل البيانات.</value>
+  </data>
+  <data name="Admin_Menu" xml:space="preserve">
+    <value>القائمة</value>
+  </data>
+  <data name="Admin_MessageRemoved" xml:space="preserve">
+    <value>تم حذف الرسالة.</value>
+  </data>
+  <data name="Admin_Messages" xml:space="preserve">
+    <value>الرسائل</value>
+  </data>
+  <data name="Admin_MessagesSubtitle" xml:space="preserve">
+    <value>الرسائل المُرسلة عبر نموذج الاتصال</value>
+  </data>
+  <data name="Admin_Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Admin_NavCatalog" xml:space="preserve">
+    <value>الكتالوج</value>
+  </data>
+  <data name="Admin_NavCommunication" xml:space="preserve">
+    <value>التواصل</value>
+  </data>
+  <data name="Admin_NavContent" xml:space="preserve">
+    <value>المحتوى</value>
+  </data>
+  <data name="Admin_NavOverview" xml:space="preserve">
+    <value>نظرة عامة</value>
+  </data>
+  <data name="Admin_Newsletter" xml:space="preserve">
+    <value>النشرة البريدية</value>
+  </data>
+  <data name="Admin_NewsletterSubtitle" xml:space="preserve">
+    <value>المشتركون في النشرة البريدية</value>
+  </data>
+  <data name="Admin_NoBlogs" xml:space="preserve">
+    <value>لا توجد مقالات بعد.</value>
+  </data>
+  <data name="Admin_NoBookings" xml:space="preserve">
+    <value>لا توجد حجوزات بعد.</value>
+  </data>
+  <data name="Admin_NoChartData" xml:space="preserve">
+    <value>لا توجد بيانات كافية لرسم مخطط.</value>
+  </data>
+  <data name="Admin_NoComments" xml:space="preserve">
+    <value>لا توجد تعليقات بعد.</value>
+  </data>
+  <data name="Admin_NoFaqs" xml:space="preserve">
+    <value>لا توجد أسئلة بعد.</value>
+  </data>
+  <data name="Admin_NoHotels" xml:space="preserve">
+    <value>لا توجد فنادق بعد.</value>
+  </data>
+  <data name="Admin_NoMessages" xml:space="preserve">
+    <value>لا توجد رسائل بعد.</value>
+  </data>
+  <data name="Admin_NoSubscribers" xml:space="preserve">
+    <value>لا يوجد مشتركون بعد.</value>
+  </data>
+  <data name="Admin_NoTours" xml:space="preserve">
+    <value>لا توجد رحلات بعد.</value>
+  </data>
+  <data name="Admin_NoUsers" xml:space="preserve">
+    <value>لم يتم العثور على مستخدمين.</value>
+  </data>
+  <data name="Admin_NoVisas" xml:space="preserve">
+    <value>لا توجد تأشيرات بعد.</value>
+  </data>
+  <data name="Admin_OnlyActive" xml:space="preserve">
+    <value>النشطون فقط</value>
+  </data>
+  <data name="Admin_Pagination" xml:space="preserve">
+    <value>ترقيم الصفحات</value>
+  </data>
+  <data name="Admin_PanelName" xml:space="preserve">
+    <value>لوحة الإدارة</value>
+  </data>
+  <data name="Admin_Pending" xml:space="preserve">
+    <value>قيد الانتظار</value>
+  </data>
+  <data name="Admin_Price" xml:space="preserve">
+    <value>السعر</value>
+  </data>
+  <data name="Admin_Published" xml:space="preserve">
+    <value>منشور</value>
+  </data>
+  <data name="Admin_RecentBookings" xml:space="preserve">
+    <value>أحدث الحجوزات</value>
+  </data>
+  <data name="Admin_RecentMessages" xml:space="preserve">
+    <value>أحدث الرسائل</value>
+  </data>
+  <data name="Admin_Reject" xml:space="preserve">
+    <value>رفض</value>
+  </data>
+  <data name="Admin_Reset" xml:space="preserve">
+    <value>إعادة تعيين</value>
+  </data>
+  <data name="Admin_RevenueTrend" xml:space="preserve">
+    <value>اتجاه الإيرادات</value>
+  </data>
+  <data name="Admin_RoleUser" xml:space="preserve">
+    <value>مستخدم</value>
+  </data>
+  <data name="Admin_Roles" xml:space="preserve">
+    <value>الأدوار</value>
+  </data>
+  <data name="Admin_Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Admin_SaveChanges" xml:space="preserve">
+    <value>حفظ التغييرات</value>
+  </data>
+  <data name="Admin_SearchByTitle" xml:space="preserve">
+    <value>البحث بالعنوان</value>
+  </data>
+  <data name="Admin_SearchUser" xml:space="preserve">
+    <value>الاسم أو اسم المستخدم أو الهاتف</value>
+  </data>
+  <data name="Admin_Section" xml:space="preserve">
+    <value>القسم</value>
+  </data>
+  <data name="Admin_Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Admin_SubscriberRemoved" xml:space="preserve">
+    <value>تم إلغاء اشتراك المشترك.</value>
+  </data>
+  <data name="Admin_Subscribers" xml:space="preserve">
+    <value>المشتركون</value>
+  </data>
+  <data name="Admin_Title" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="Admin_TotalBookings" xml:space="preserve">
+    <value>إجمالي الحجوزات</value>
+  </data>
+  <data name="Admin_TotalPassengers" xml:space="preserve">
+    <value>عدد الركاب</value>
+  </data>
+  <data name="Admin_TotalRecords" xml:space="preserve">
+    <value>الإجمالي</value>
+  </data>
+  <data name="Admin_Tours" xml:space="preserve">
+    <value>الرحلات</value>
+  </data>
+  <data name="Admin_ToursSubtitle" xml:space="preserve">
+    <value>الرحلات المعروضة على الموقع</value>
+  </data>
+  <data name="Admin_Travelers" xml:space="preserve">
+    <value>المسافرون</value>
+  </data>
+  <data name="Admin_TravelersSubtitle" xml:space="preserve">
+    <value>المستخدمون المسجّلون وأدوارهم</value>
+  </data>
+  <data name="Admin_UnknownUser" xml:space="preserve">
+    <value>مستخدم غير معروف</value>
+  </data>
+  <data name="Admin_Unsubscribe" xml:space="preserve">
+    <value>إلغاء الاشتراك</value>
+  </data>
+  <data name="Admin_Unsubscribed" xml:space="preserve">
+    <value>ملغى الاشتراك</value>
+  </data>
+  <data name="Admin_User" xml:space="preserve">
+    <value>المستخدم</value>
+  </data>
+  <data name="Admin_ViewAll" xml:space="preserve">
+    <value>عرض الكل</value>
+  </data>
+  <data name="Admin_ViewOnSite" xml:space="preserve">
+    <value>عرض في الموقع</value>
+  </data>
+  <data name="Admin_ViewSite" xml:space="preserve">
+    <value>فتح الموقع</value>
+  </data>
+  <data name="Admin_Visas" xml:space="preserve">
+    <value>التأشيرات</value>
+  </data>
+  <data name="Admin_VisasSubtitle" xml:space="preserve">
+    <value>خدمات التأشيرات المعروضة على الموقع</value>
+  </data>
+  <data name="Faq_Answer" xml:space="preserve">
+    <value>الجواب</value>
+  </data>
+  <data name="Faq_Question" xml:space="preserve">
+    <value>السؤال</value>
+  </data>
+  <data name="CommentKeyGroupType_Blog" xml:space="preserve">
+    <value>مقالة</value>
+  </data>
+  <data name="CommentKeyGroupType_Hotel" xml:space="preserve">
+    <value>فندق</value>
+  </data>
+  <data name="CommentKeyGroupType_Tour" xml:space="preserve">
+    <value>رحلة</value>
+  </data>
+  <data name="Admin_Email" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="Admin_Message" xml:space="preserve">
+    <value>الرسالة</value>
+  </data>
+  <data name="Promo_Headline" xml:space="preserve">
+    <value>تخفيضات السفر الموسمية: حتى ٣٠٪* على عروض السفر اليومية!</value>
+  </data>
+  <data name="Promo_Cta" xml:space="preserve">
+    <value>تصفح الرحلات</value>
+  </data>
+  <data name="Footer_CallUs" xml:space="preserve">
+    <value>اتصل بنا</value>
+  </data>
+  <data name="Footer_EmailUs" xml:space="preserve">
+    <value>راسلنا</value>
+  </data>
+  <data name="Footer_Address" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="Footer_InstagramFeed" xml:space="preserve">
+    <value>إنستغرام</value>
+  </data>
+  <data name="Footer_AboutTitle" xml:space="preserve">
+    <value>من نحن</value>
+  </data>
+  <data name="Footer_AboutText" xml:space="preserve">
+    <value>رفيقك الكامل في السفر، من التخطيط والحجز إلى الاستكشاف والاستمتاع بكل لحظة.</value>
+  </data>
+  <data name="Footer_PaymentMethods" xml:space="preserve">
+    <value>طرق الدفع</value>
+  </data>
+  <data name="Footer_Copyright" xml:space="preserve">
+    <value>© وكالة سلستيال للسفر. جميع الحقوق محفوظة.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>من نحن</value>
+  </data>
+  <data name="About_YearsExperience" xml:space="preserve">
+    <value>سنوات من الخبرة</value>
+  </data>
+  <data name="About_SinceHeading" xml:space="preserve">
+    <value>نرافقكم منذ عام ٢٠٠٦</value>
+  </data>
+  <data name="About_MissionText1" xml:space="preserve">
+    <value>مهمتنا هي جمع محبي السفر على منصة مغامرات منظمة وربطهم بمشغلين خبراء يصممون تجارب لا تُنسى.</value>
+  </data>
+  <data name="About_MissionText2" xml:space="preserve">
+    <value>يُعد فريقنا من المتخصصين برنامج سفر شخصيًا يناسب تفضيلاتك ويضمن أن تكون كل لحظة لا تُنسى.</value>
+  </data>
+  <data name="About_GlobalBranches" xml:space="preserve">
+    <value>فروع عالمية</value>
+  </data>
+  <data name="About_DestinationsCovered" xml:space="preserve">
+    <value>وجهات مغطاة</value>
+  </data>
+  <data name="About_HappyClients" xml:space="preserve">
+    <value>عملاء سعداء</value>
+  </data>
+  <data name="About_JoinText" xml:space="preserve">
+    <value>انضم إلينا اليوم وابدأ بعرض رحلاتك وأنشطتك وتذاكر المعالم.</value>
+  </data>
+  <data name="About_JoinCta" xml:space="preserve">
+    <value>انضم إلينا</value>
+  </data>
+  <data name="About_WhyUsLabel" xml:space="preserve">
+    <value>لماذا نحن؟</value>
+  </data>
+  <data name="About_WhyUsTitle" xml:space="preserve">
+    <value>شريك سفرك الموثوق</value>
+  </data>
+  <data name="About_WhyUsText" xml:space="preserve">
+    <value>أكثر من ٢٠ عامًا في قيادة مغامرات المجموعات الصغيرة. اكتشف كيف نعيد تعريف مستقبل السفر.</value>
+  </data>
+  <data name="About_Feature1Title" xml:space="preserve">
+    <value>دعم على مدار الساعة</value>
+  </data>
+  <data name="About_Feature2Title" xml:space="preserve">
+    <value>خدمة موثوقة</value>
+  </data>
+  <data name="About_Feature3Title" xml:space="preserve">
+    <value>حجز سهل</value>
+  </data>
+  <data name="About_Feature4Title" xml:space="preserve">
+    <value>برامج سفر مدروسة</value>
+  </data>
+  <data name="About_Feature5Title" xml:space="preserve">
+    <value>خبراء الوجهات</value>
+  </data>
+  <data name="About_Feature6Title" xml:space="preserve">
+    <value>عروض حصرية</value>
+  </data>
+  <data name="About_FeatureText" xml:space="preserve">
+    <value>خطط سفر مصممة وفق تفضيلاتك واحتياجاتك.</value>
+  </data>
+  <data name="About_TestimonialsLabel" xml:space="preserve">
+    <value>آراء المسافرين</value>
+  </data>
+  <data name="About_TestimonialsTitle" xml:space="preserve">
+    <value>ماذا يقول مسافرونا</value>
+  </data>
+  <data name="About_TestimonialText" xml:space="preserve">
+    <value>بفضل هذه الوكالة كانت عطلتنا بلا توتر ولا تُنسى. كان الحجز سلسًا وتوصيات الفنادق ممتازة. سنحجز رحلتنا القادمة معهم بالتأكيد.</value>
+  </data>
+  <data name="About_TestimonialAuthor" xml:space="preserve">
+    <value>بوريا ميرزائي</value>
+  </data>
+  <data name="About_TestimonialRole" xml:space="preserve">
+    <value>مصور</value>
+  </data>
+  <data name="About_StatDestinations" xml:space="preserve">
+    <value>أفضل الوجهات</value>
+  </data>
+  <data name="About_StatTravelers" xml:space="preserve">
+    <value>مسافرون سعداء</value>
+  </data>
+  <data name="About_StatReviews" xml:space="preserve">
+    <value>تقييمات إيجابية</value>
+  </data>
+  <data name="About_StatTours" xml:space="preserve">
+    <value>رحلات مكتملة</value>
+  </data>
+  <data name="About_TeamLabel" xml:space="preserve">
+    <value>مرشدو الرحلات</value>
+  </data>
+  <data name="About_TeamTitle" xml:space="preserve">
+    <value>تعرّف على فريقنا المتخصص</value>
+  </data>
+  <data name="About_RolePlanner" xml:space="preserve">
+    <value>مخطط الرحلات</value>
+  </data>
+  <data name="About_RoleGuide" xml:space="preserve">
+    <value>مرشد سياحي</value>
+  </data>
+  <data name="About_RoleFinance" xml:space="preserve">
+    <value>مسؤول مالي</value>
+  </data>
+  <data name="About_Member1" xml:space="preserve">
+    <value>إيليا ميرزائي</value>
+  </data>
+  <data name="About_Member2" xml:space="preserve">
+    <value>نسترن سلطاني</value>
+  </data>
+  <data name="About_Member3" xml:space="preserve">
+    <value>أرسلان رضائي</value>
+  </data>
+  <data name="About_BlogLabel" xml:space="preserve">
+    <value>مقالاتنا</value>
+  </data>
+  <data name="About_BlogTitle" xml:space="preserve">
+    <value>أحدث الأخبار ونصائح السفر</value>
+  </data>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>، </value>
+  </data>
+  <data name="Home_HeroLabel" xml:space="preserve">
+    <value>المغامرة بانتظارك</value>
+  </data>
+  <data name="Home_HeroTitle" xml:space="preserve">
+    <value>اكتشف العالم مغامرة تلو الأخرى</value>
+  </data>
+  <data name="Home_HeroText" xml:space="preserve">
+    <value>وفّر حتى ٤٠٪ على أفضل المعالم والرحلات والأنشطة معنا.</value>
+  </data>
+  <data name="Home_HeroCta" xml:space="preserve">
+    <value>تصفح الرحلات</value>
+  </data>
+  <data name="Home_ExperienceLabel" xml:space="preserve">
+    <value>جرّب معنا</value>
+  </data>
+  <data name="Home_ExperienceTitle" xml:space="preserve">
+    <value>تجارب تتجاوز الرحلة العادية</value>
+  </data>
+  <data name="Home_Activity1" xml:space="preserve">
+    <value>القفز بالحبال</value>
+  </data>
+  <data name="Home_Activity2" xml:space="preserve">
+    <value>ركوب القوارب</value>
+  </data>
+  <data name="Home_Activity3" xml:space="preserve">
+    <value>الطيران الشراعي</value>
+  </data>
+  <data name="Home_Activity4" xml:space="preserve">
+    <value>تسلق الجبال</value>
+  </data>
+  <data name="Home_ActivityText" xml:space="preserve">
+    <value>تجربة مثيرة يخطط لها وينفذها مرشدونا الخبراء.</value>
+  </data>
+  <data name="Home_AboutTitle" xml:space="preserve">
+    <value>هدفنا تقديم أفضل حلول السفر</value>
+  </data>
+  <data name="Home_Pillar1Title" xml:space="preserve">
+    <value>السلامة أولًا</value>
+  </data>
+  <data name="Home_Pillar1Text" xml:space="preserve">
+    <value>السلامة هي أولويتنا في كل مغامرة.</value>
+  </data>
+  <data name="Home_Pillar2Title" xml:space="preserve">
+    <value>مرشدون موثوقون</value>
+  </data>
+  <data name="Home_Pillar2Text" xml:space="preserve">
+    <value>مرشدون ذوو خبرة يرافقونك في كل رحلة.</value>
+  </data>
+  <data name="Home_Pillar3Title" xml:space="preserve">
+    <value>توفير الوقت</value>
+  </data>
+  <data name="Home_Pillar3Text" xml:space="preserve">
+    <value>برامج مدروسة توفر وقتك وجهدك.</value>
+  </data>
+  <data name="Home_ServicesLabel" xml:space="preserve">
+    <value>خدمات الرحلات</value>
+  </data>
+  <data name="Home_ServicesTitle" xml:space="preserve">
+    <value>كل ما تحتاجه لرحلة رائعة</value>
+  </data>
+  <data name="Home_AllTours" xml:space="preserve">
+    <value>كل الرحلات</value>
+  </data>
+  <data name="Home_RoleDirector" xml:space="preserve">
+    <value>مخرج</value>
+  </data>
+  <data name="Home_RoleDesigner" xml:space="preserve">
+    <value>مصمم</value>
+  </data>
+  <data name="Home_BestLabel" xml:space="preserve">
+    <value>نحن الأفضل</value>
+  </data>
+  <data name="Home_BestTitle" xml:space="preserve">
+    <value>اكتشف ما يجعلنا الأفضل في السفر والسياحة</value>
+  </data>
+  <data name="Home_BestText" xml:space="preserve">
+    <value>ابقَ مطلعًا وآمنًا</value>
+  </data>
+  <data name="Home_Benefit1Title" xml:space="preserve">
+    <value>أفضل سعر</value>
+  </data>
+  <data name="Home_Benefit1Text" xml:space="preserve">
+    <value>أسعار لا تُضاهى لمغامرات لا تُنسى.</value>
+  </data>
+  <data name="Home_Benefit2Title" xml:space="preserve">
+    <value>تغطية عالمية</value>
+  </data>
+  <data name="Home_Benefit2Text" xml:space="preserve">
+    <value>استكشف أي مكان بتغطيتنا العالمية.</value>
+  </data>
+  <data name="Home_Benefit3Title" xml:space="preserve">
+    <value>أسرع حجز</value>
+  </data>
+  <data name="Home_Benefit3Text" xml:space="preserve">
+    <value>احجز رحلتك القادمة في خطوات قليلة.</value>
+  </data>
+  <data name="Home_Benefit4Title" xml:space="preserve">
+    <value>إرشاد متخصص</value>
+  </data>
+  <data name="Home_Benefit4Text" xml:space="preserve">
+    <value>اشعر بالفرق الذي يصنعه الإرشاد المتخصص.</value>
+  </data>
+  <data name="Home_VisaLabel" xml:space="preserve">
+    <value>خدمات التأشيرات</value>
+  </data>
+  <data name="Home_VisaTitle" xml:space="preserve">
+    <value>شريكك الموثوق لخدمات تأشيرات بلا متاعب</value>
+  </data>
 </root>

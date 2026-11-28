@@ -10,4 +10,8 @@ public interface ICommentService : IRepositoryEF<Model.Global.Comment>, IScopeLi
         CancellationToken cancellationToken);
 
     Task<Model.Global.Comment?> GetCommentByIdAsync(long id, CancellationToken cancellationToken);
+
+    /// <summary>فهرست صفحه‌بندی‌شده‌ی نظرها برای بازبینی در پنل مدیریت.</summary>
+    Task<GetCommentModerationListRes> GetCommentModerationList(GetCommentModerationListReq request,
+        CancellationToken cancellationToken);
 }

@@ -1,0 +1,72 @@
+@page
+@using System.Globalization
+@model Celestial.WebClient.Pages.Admin.BlogsModel
+@{
+    ViewData["Title"] = L["Admin_Blogs"];
+    ViewData["Subtitle"] = L["Admin_BlogsSubtitle"];
+}
+
+<partial name="_AdminStatus" model="Model"/>
+
+<div class="ad-card">
+    <div class="ad-card-head">
+        <h2>@L["Admin_Blogs"]</h2>
+        <div class="ad-card-tools">
+            <form method="get" class="d-flex gap-2">
+                <input class="form-control" name="title" value="@Model.Title" placeholder="@L["Admin_SearchByTitle"]"/>
+                <button type="submit" class="ad-btn ad-btn-sm"><i class="bi bi-search"></i></button>
+            </form>
+            <span class="ad-cell-sub">@L["Admin_TotalRecords"]: @Model.Pagination.TotalRecords.ToString("N0", CultureInfo.CurrentUICulture)</span>
+        </div>
+    </div>
+
+    @if (Model.Items.Count == 0)
+    {
+        <div class="ad-empty"><i class="bi bi-newspaper"></i>@L["Admin_NoBlogs"]</div>
+    }
+    else
+    {
+        <div class="ad-table-wrap">
+            <table class="ad-table">
+                <thead>
+                <tr>
+                    <th>@L["Admin_Title"]</th>
+                    <th>@L["Admin_Category"]</th>
+                    <th>@L["Admin_Author"]</th>
+                    <th>@L["Admin_Likes"]</th>
+                    <th>@L["Admin_Date"]</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var blog in Model.Items)
+                {
+                    <tr>
+                        <td>
+                            <div class="ad-cell-title">@blog.Title</div>
+                            <div class="ad-cell-sub">@blog.HeaderText</div>
+                        </td>
+                        <td class="ad-cell-sub">@(string.IsNullOrWhiteSpace(blog.Category.Title) ? "—" : blog.Category.Title)</td>
+                        <td class="ad-cell-sub">@(string.IsNullOrWhiteSpace(blog.CreatedBy) ? "—" : blog.CreatedBy)</td>
+                        <td>@blog.Likes</td>
+                        <td class="ad-cell-sub">@blog.RegistrationDate.ToLocalizedDateString()</td>
+                        <td>
+                            <a class="ad-btn ad-btn-outline ad-btn-sm" target="_blank"
+                               asp-page="/Blog/BlogDetails" asp-route-slug="@blog.Slug" title="@L["Admin_ViewOnSite"]">
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+
+        <partial name="_AdminPager" model="@(new AdminPagerModel
+                                           {
+                                               Pagination = Model.Pagination,
+                                               PageName = "/Admin/Blogs",
+                                               RouteValues = Model.FilterRouteValues
+                                           })"/>
+    }
+</div>

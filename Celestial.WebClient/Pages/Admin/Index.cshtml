@@ -1,0 +1,261 @@
+@page
+@using System.Globalization
+@model Celestial.WebClient.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = L["Admin_Dashboard"];
+    ViewData["Subtitle"] = L["Admin_DashboardSubtitle"];
+
+    var counters = Model.Dashboard.Counters;
+    var bookings = Model.Dashboard.Bookings;
+
+    ViewData["PendingBookings"] = bookings.StatusCounts
+        .FirstOrDefault(s => s.BookingStatus == BookingStatus.Pending)?.Count ?? 0;
+
+    // برچسب ماه‌ها بر اساس زبان جاری؛ در فارسی نام ماه میلادی گمراه‌کننده است،
+    // پس شکل «ماه/سال» کوتاه استفاده می‌شود
+    string MonthLabel(AdminMonthlyPointDto point)
+    {
+        var date = new DateTime(point.Year, point.Month, 1);
+
+        return CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fa"
+            ? date.ToShamsiMonthLabel()
+            : date.ToString("MMM", CultureInfo.CurrentUICulture);
+    }
+
+    var trend = bookings.MonthlyTrend.Select(p => new ChartPoint(MonthLabel(p), p.Count)).ToList();
+    var revenueTrend = bookings.MonthlyTrend.Select(p => new ChartPoint(MonthLabel(p), p.Revenue)).ToList();
+
+    var statusColors = new Dictionary<BookingStatus, string>
+    {
+        [BookingStatus.Pending] = "#d97706",
+        [BookingStatus.Confirmed] = "#16a34a",
+        [BookingStatus.Cancelled] = "#94a3b8",
+        [BookingStatus.Rejected] = "#dc2626"
+    };
+
+    var slices = bookings.StatusCounts
+        .Select(s => new ChartSlice(L.Enum(s.BookingStatus), s.Count,
+            statusColors.TryGetValue(s.BookingStatus, out var color) ? color : "#2563eb"))
+        .ToList();
+
+    var catalogBars = new List<ChartSlice>
+    {
+        new(L["Admin_Tours"], counters.Tours, "#2563eb"),
+        new(L["Admin_Hotels"], counters.Hotels, "#0ea5e9"),
+        new(L["Admin_Visas"], counters.Visas, "#8b5cf6"),
+        new(L["Admin_Blogs"], counters.Blogs, "#f59e0b"),
+        new(L["Admin_Faqs"], counters.Faqs, "#10b981")
+    };
+}
+
+<partial name="_AdminStatus" model="Model"/>
+
+@if (Model.LoadError != null)
+{
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle"></i>
+        @L["Admin_LoadFailed"] <span class="ad-cell-sub">@Model.LoadError</span>
+    </div>
+}
+
+<div class="row g-3 mb-3">
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="ad-card ad-stat">
+            <span class="ad-stat-icon"><i class="bi bi-journal-check"></i></span>
+            <div>
+                <div class="ad-stat-value">@bookings.TotalBookings.ToString("N0", CultureInfo.CurrentUICulture)</div>
+                <div class="ad-stat-label">@L["Admin_TotalBookings"]</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="ad-card ad-stat">
+            <span class="ad-stat-icon is-success"><i class="bi bi-cash-coin"></i></span>
+            <div>
+                <div class="ad-stat-value">@bookings.ConfirmedRevenue.ToPriceString()</div>
+                <div class="ad-stat-label">@L["Admin_ConfirmedRevenue"]</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="ad-card ad-stat">
+            <span class="ad-stat-icon is-info"><i class="bi bi-people"></i></span>
+            <div>
+                <div class="ad-stat-value">@counters.Travelers.ToString("N0", CultureInfo.CurrentUICulture)</div>
+                <div class="ad-stat-label">@L["Admin_Travelers"]</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="ad-card ad-stat">
+            <span class="ad-stat-icon is-warning"><i class="bi bi-person-walking"></i></span>
+            <div>
+                <div class="ad-stat-value">@bookings.TotalPassengers.ToString("N0", CultureInfo.CurrentUICulture)</div>
+                <div class="ad-stat-label">@L["Admin_TotalPassengers"]</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-12 col-xl-8">
+        <div class="ad-card h-100">
+            <div class="ad-card-head">
+                <h2>@L["Admin_BookingTrend"]</h2>
+                <div class="ad-card-tools">
+                    <div class="ad-legend">
+                        <span><i style="background:#2563eb"></i> @L["Admin_BookingCount"]</span>
+                    </div>
+                </div>
+            </div>
+            <div class="ad-card-body ad-chart-wrap">
+                @if (trend.Any(p => p.Value > 0))
+                {
+                    @AdminChartBuilder.BuildAreaChart(trend)
+                }
+                else
+                {
+                    <div class="ad-empty"><i class="bi bi-graph-up"></i>@L["Admin_NoChartData"]</div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-xl-4">
+        <div class="ad-card h-100">
+            <div class="ad-card-head">
+                <h2>@L["Admin_BookingStatusShare"]</h2>
+            </div>
+            <div class="ad-card-body">
+                @if (slices.Any(s => s.Value > 0))
+                {
+                    <div class="d-flex justify-content-center mb-3 ad-chart-wrap">
+                        @AdminChartBuilder.BuildDonutChart(slices)
+                    </div>
+                    <div class="ad-legend justify-content-center">
+                        @foreach (var slice in slices)
+                        {
+                            <span><i style="background:@slice.Color"></i> @slice.Label (@slice.Value.ToString("N0", CultureInfo.CurrentUICulture))</span>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="ad-empty"><i class="bi bi-pie-chart"></i>@L["Admin_NoChartData"]</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-12 col-xl-7">
+        <div class="ad-card h-100">
+            <div class="ad-card-head">
+                <h2>@L["Admin_RevenueTrend"]</h2>
+            </div>
+            <div class="ad-card-body ad-chart-wrap">
+                @if (revenueTrend.Any(p => p.Value > 0))
+                {
+                    @AdminChartBuilder.BuildAreaChart(revenueTrend, color: "#16a34a")
+                }
+                else
+                {
+                    <div class="ad-empty"><i class="bi bi-graph-up-arrow"></i>@L["Admin_NoChartData"]</div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-xl-5">
+        <div class="ad-card h-100">
+            <div class="ad-card-head">
+                <h2>@L["Admin_ContentOverview"]</h2>
+            </div>
+            <div class="ad-card-body ad-chart-wrap">
+                @AdminChartBuilder.BuildBarChart(catalogBars, 520)
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-12 col-xl-7">
+        <div class="ad-card">
+            <div class="ad-card-head">
+                <h2>@L["Admin_RecentBookings"]</h2>
+                <div class="ad-card-tools">
+                    <a class="ad-btn ad-btn-outline ad-btn-sm" asp-page="/Admin/Bookings">@L["Admin_ViewAll"]</a>
+                </div>
+            </div>
+
+            @if (Model.Dashboard.RecentBookings.Count == 0)
+            {
+                <div class="ad-empty"><i class="bi bi-inbox"></i>@L["Admin_NoBookings"]</div>
+            }
+            else
+            {
+                <div class="ad-table-wrap">
+                    <table class="ad-table">
+                        <thead>
+                        <tr>
+                            <th>@L["Admin_BookingCode"]</th>
+                            <th>@L["Admin_Customer"]</th>
+                            <th>@L["Admin_Amount"]</th>
+                            <th>@L["Admin_Status"]</th>
+                            <th>@L["Admin_Date"]</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var booking in Model.Dashboard.RecentBookings)
+                        {
+                            <tr>
+                                <td class="ad-cell-title">@booking.BookingCode</td>
+                                <td>
+                                    <div class="ad-cell-title">@booking.FullName</div>
+                                    <div class="ad-cell-sub">@booking.PhoneNumber</div>
+                                </td>
+                                <td>@booking.TotalPrice.ToPriceString(booking.Currency)</td>
+                                <td><span class="ad-badge is-@booking.BookingStatus.ToString().ToLowerInvariant()">@L.Enum(booking.BookingStatus)</span></td>
+                                <td class="ad-cell-sub">@booking.CreatedAt.ToLocalizedDateString()</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-12 col-xl-5">
+        <div class="ad-card">
+            <div class="ad-card-head">
+                <h2>@L["Admin_RecentMessages"]</h2>
+                <div class="ad-card-tools">
+                    <a class="ad-btn ad-btn-outline ad-btn-sm" asp-page="/Admin/Messages">@L["Admin_ViewAll"]</a>
+                </div>
+            </div>
+
+            @if (Model.Dashboard.RecentMessages.Count == 0)
+            {
+                <div class="ad-empty"><i class="bi bi-envelope"></i>@L["Admin_NoMessages"]</div>
+            }
+            else
+            {
+                <div class="ad-card-body d-flex flex-column gap-3">
+                    @foreach (var message in Model.Dashboard.RecentMessages)
+                    {
+                        <div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="ad-cell-title">@message.Name</span>
+                                <span class="ad-cell-sub">@message.Email</span>
+                                <span class="ad-cell-sub ms-auto">@message.CreatedAt.ToLocalizedDateString()</span>
+                            </div>
+                            <div class="ad-cell-sub">@message.Message</div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

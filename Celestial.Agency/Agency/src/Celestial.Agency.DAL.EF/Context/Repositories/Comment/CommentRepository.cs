@@ -26,4 +26,37 @@ public sealed class CommentRepository(MainDbContext dbContext)
             .Include(x => x.Replies)
             .FirstOrDefaultAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
     }
+
+    public async Task<GetCommentModerationListRes> GetCommentModerationList(GetCommentModerationListReq request,
+        CancellationToken cancellationToken)
+    {
+        var pageNumber = request.PageNumber < 1 ? 1 : request.PageNumber;
+        var pageSize = request.PageSize is < 1 or > 100 ? 20 : request.PageSize;
+
+        // نظرهای حذف‌شده در بازبینی نمایش داده نمی‌شوند، اما تأییدنشده‌ها باید دیده شوند
+        var query = TableNoTracking.IgnoreQueryFilters().Where(x => !x.IsDeleted);
+
+        if (request.KeyGroup.HasValue)
+            query = query.Where(x => x.KeyGroup == request.KeyGroup.Value);
+
+        var pendingCount = await query.CountAsync(x => !x.IsConfirmed, cancellationToken);
+
+        if (request.IsConfirmed.HasValue)
+            query = query.Where(x => x.IsConfirmed == request.IsConfirmed.Value);
+
+        var totalRecord = await query.CountAsync(cancellationToken);
+
+        var items = await query
+            .OrderByDescending(x => x.RegisteredAt)
+            .Skip((pageNumber - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync(cancellationToken);
+
+        return new GetCommentModerationListRes
+        {
+            Items = items,
+            TotalRecord = totalRecord,
+            PendingCount = pendingCount
+        };
+    }
 }

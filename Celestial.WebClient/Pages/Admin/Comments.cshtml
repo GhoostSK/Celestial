@@ -1,0 +1,136 @@
+@page
+@using System.Globalization
+@model Celestial.WebClient.Pages.Admin.CommentsModel
+@{
+    ViewData["Title"] = L["Admin_Comments"];
+    ViewData["Subtitle"] = L["Admin_CommentsSubtitle"];
+    ViewData["PendingComments"] = Model.PendingCount;
+}
+
+<partial name="_AdminStatus" model="Model"/>
+
+<div class="ad-card mb-3">
+    <div class="ad-card-body ad-filters">
+        <div>
+            <label class="ad-label">@L["Admin_Status"]</label>
+            <div class="ad-toggle">
+                <a class="@(Model.IsConfirmed == null ? "active" : "")" asp-page="/Admin/Comments"
+                   asp-route-keyGroup="@Model.KeyGroup">@L["Admin_All"]</a>
+                <a class="@(Model.IsConfirmed == false ? "active" : "")" asp-page="/Admin/Comments"
+                   asp-route-isConfirmed="false" asp-route-keyGroup="@Model.KeyGroup">
+                    @L["Admin_Pending"] @(Model.PendingCount > 0 ? $"({Model.PendingCount})" : "")
+                </a>
+                <a class="@(Model.IsConfirmed == true ? "active" : "")" asp-page="/Admin/Comments"
+                   asp-route-isConfirmed="true" asp-route-keyGroup="@Model.KeyGroup">@L["Admin_Confirmed"]</a>
+            </div>
+        </div>
+
+        <div>
+            <label class="ad-label">@L["Admin_Section"]</label>
+            <div class="ad-toggle">
+                <a class="@(Model.KeyGroup == null ? "active" : "")" asp-page="/Admin/Comments"
+                   asp-route-isConfirmed="@Model.IsConfirmed">@L["Admin_All"]</a>
+                @foreach (var group in Enum.GetValues<CommentKeyGroupType>())
+                {
+                    <a class="@(Model.KeyGroup == group ? "active" : "")" asp-page="/Admin/Comments"
+                       asp-route-isConfirmed="@Model.IsConfirmed" asp-route-keyGroup="@group">
+                        @L.Enum(group)
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="ad-card">
+    <div class="ad-card-head">
+        <h2>@L["Admin_Comments"]</h2>
+        <div class="ad-card-tools">
+            <span class="ad-cell-sub">@L["Admin_TotalRecords"]: @Model.Pagination.TotalRecords.ToString("N0", CultureInfo.CurrentUICulture)</span>
+        </div>
+    </div>
+
+    @if (Model.Items.Count == 0)
+    {
+        <div class="ad-empty"><i class="bi bi-chat-square-text"></i>@L["Admin_NoComments"]</div>
+    }
+    else
+    {
+        <div class="ad-table-wrap">
+            <table class="ad-table">
+                <thead>
+                <tr>
+                    <th>@L["Admin_User"]</th>
+                    <th>@L["Comment_Text"]</th>
+                    <th>@L["Admin_Section"]</th>
+                    <th>@L["Admin_Status"]</th>
+                    <th>@L["Admin_Date"]</th>
+                    <th>@L["Admin_Actions"]</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var comment in Model.Items)
+                {
+                    <tr>
+                        <td class="ad-cell-title">@(string.IsNullOrWhiteSpace(comment.UserName) ? L["Admin_UnknownUser"].Value : comment.UserName)</td>
+                        <td style="max-width:420px">
+                            @comment.CommentText
+                            @if (comment.ParentCommentId.HasValue)
+                            {
+                                <div class="ad-cell-sub"><i class="bi bi-reply"></i> @L["Admin_IsReply"]</div>
+                            }
+                        </td>
+                        <td>
+                            <div class="ad-cell-sub">@L.Enum(comment.KeyGroup)</div>
+                            <div class="ad-cell-title">@(string.IsNullOrWhiteSpace(comment.EntityTitle) ? $"#{comment.EntityId}" : comment.EntityTitle)</div>
+                        </td>
+                        <td>
+                            @if (comment.IsConfirmed)
+                            {
+                                <span class="ad-badge is-confirmed">@L["Admin_Confirmed"]</span>
+                            }
+                            else
+                            {
+                                <span class="ad-badge is-pending">@L["Admin_Pending"]</span>
+                            }
+                        </td>
+                        <td class="ad-cell-sub">@comment.RegisteredAt.ToLocalizedDateString()</td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                @if (!comment.IsConfirmed)
+                                {
+                                    <form method="post" asp-page-handler="Confirm">
+                                        <input type="hidden" name="id" value="@comment.Id"/>
+                                        <input type="hidden" name="isConfirmed" value="@Model.IsConfirmed"/>
+                                        <input type="hidden" name="keyGroup" value="@Model.KeyGroup"/>
+                                        <input type="hidden" name="pageNumber" value="@Model.Pagination.CurrentPage"/>
+                                        <button type="submit" class="ad-btn ad-btn-success ad-btn-sm" title="@L["Admin_Confirm"]">
+                                            <i class="bi bi-check2"></i>
+                                        </button>
+                                    </form>
+                                }
+                                <form method="post" asp-page-handler="Remove" data-confirm="@L["Admin_ConfirmDelete"]">
+                                    <input type="hidden" name="id" value="@comment.Id"/>
+                                    <input type="hidden" name="isConfirmed" value="@Model.IsConfirmed"/>
+                                    <input type="hidden" name="keyGroup" value="@Model.KeyGroup"/>
+                                    <input type="hidden" name="pageNumber" value="@Model.Pagination.CurrentPage"/>
+                                    <button type="submit" class="ad-btn ad-btn-ghost ad-btn-sm" title="@L["Admin_Reject"]">
+                                        <i class="bi bi-trash3"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+
+        <partial name="_AdminPager" model="@(new AdminPagerModel
+                                           {
+                                               Pagination = Model.Pagination,
+                                               PageName = "/Admin/Comments",
+                                               RouteValues = Model.FilterRouteValues
+                                           })"/>
+    }
+</div>

@@ -1,0 +1,70 @@
+@using Celestial.WebClient.Pages.Admin
+@model AdminPagerModel
+@{
+    var pagination = Model.Pagination;
+
+    // بازه‌ی نمایش: دو صفحه قبل و بعد از صفحه‌ی جاری
+    var from = Math.Max(1, pagination.CurrentPage - 2);
+    var to = Math.Min(pagination.TotalPages, pagination.CurrentPage + 2);
+
+    Dictionary<string, string?> RouteFor(int page)
+    {
+        var values = new Dictionary<string, string?>(Model.RouteValues) { ["pageNumber"] = page.ToString() };
+        return values;
+    }
+}
+
+@if (pagination.TotalPages > 1)
+{
+    <nav class="ad-pagination" aria-label="@L["Admin_Pagination"]">
+        @if (pagination.PrevPage.HasValue)
+        {
+            <a asp-page="@Model.PageName" asp-all-route-data="@RouteFor(pagination.PrevPage.Value)"
+               aria-label="@L["Common_Previous"]">@L["Common_Previous"]</a>
+        }
+        else
+        {
+            <span class="is-disabled">@L["Common_Previous"]</span>
+        }
+
+        @if (from > 1)
+        {
+            <a asp-page="@Model.PageName" asp-all-route-data="@RouteFor(1)">1</a>
+            @if (from > 2)
+            {
+                <span class="is-disabled">…</span>
+            }
+        }
+
+        @for (var pageIndex = from; pageIndex <= to; pageIndex++)
+        {
+            if (pageIndex == pagination.CurrentPage)
+            {
+                <span class="is-current">@pageIndex</span>
+            }
+            else
+            {
+                <a asp-page="@Model.PageName" asp-all-route-data="@RouteFor(pageIndex)">@pageIndex</a>
+            }
+        }
+
+        @if (to < pagination.TotalPages)
+        {
+            @if (to < pagination.TotalPages - 1)
+            {
+                <span class="is-disabled">…</span>
+            }
+            <a asp-page="@Model.PageName" asp-all-route-data="@RouteFor(pagination.TotalPages)">@pagination.TotalPages</a>
+        }
+
+        @if (pagination.NextPage.HasValue)
+        {
+            <a asp-page="@Model.PageName" asp-all-route-data="@RouteFor(pagination.NextPage.Value)"
+               aria-label="@L["Common_Next"]">@L["Common_Next"]</a>
+        }
+        else
+        {
+            <span class="is-disabled">@L["Common_Next"]</span>
+        }
+    </nav>
+}

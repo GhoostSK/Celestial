@@ -690,4 +690,622 @@
   <data name="Tour_PlanDayCount" xml:space="preserve">
     <value>{0} روز</value>
   </data>
+  <data name="Admin_Actions" xml:space="preserve">
+    <value>عملیات</value>
+  </data>
+  <data name="Admin_Active" xml:space="preserve">
+    <value>فعال</value>
+  </data>
+  <data name="Admin_Add" xml:space="preserve">
+    <value>افزودن</value>
+  </data>
+  <data name="Admin_AddFaq" xml:space="preserve">
+    <value>پرسش تازه</value>
+  </data>
+  <data name="Admin_All" xml:space="preserve">
+    <value>همه</value>
+  </data>
+  <data name="Admin_AllStatuses" xml:space="preserve">
+    <value>همه وضعیت‌ها</value>
+  </data>
+  <data name="Admin_Amount" xml:space="preserve">
+    <value>مبلغ</value>
+  </data>
+  <data name="Admin_Author" xml:space="preserve">
+    <value>نویسنده</value>
+  </data>
+  <data name="Admin_Blogs" xml:space="preserve">
+    <value>مقاله‌ها</value>
+  </data>
+  <data name="Admin_BlogsSubtitle" xml:space="preserve">
+    <value>مقاله‌های منتشرشده و نویسندگان آن‌ها</value>
+  </data>
+  <data name="Admin_BookingCode" xml:space="preserve">
+    <value>کد رزرو</value>
+  </data>
+  <data name="Admin_BookingCount" xml:space="preserve">
+    <value>تعداد رزرو</value>
+  </data>
+  <data name="Admin_BookingStatusShare" xml:space="preserve">
+    <value>سهم هر وضعیت رزرو</value>
+  </data>
+  <data name="Admin_BookingStatusUpdated" xml:space="preserve">
+    <value>وضعیت رزرو به‌روزرسانی شد.</value>
+  </data>
+  <data name="Admin_BookingTrend" xml:space="preserve">
+    <value>روند رزروها</value>
+  </data>
+  <data name="Admin_Bookings" xml:space="preserve">
+    <value>رزروها</value>
+  </data>
+  <data name="Admin_BookingsSubtitle" xml:space="preserve">
+    <value>رزروها را بررسی کنید و وضعیت‌شان را تغییر دهید</value>
+  </data>
+  <data name="Admin_Cancel" xml:space="preserve">
+    <value>انصراف</value>
+  </data>
+  <data name="Admin_Category" xml:space="preserve">
+    <value>دسته‌بندی</value>
+  </data>
+  <data name="Admin_CommentConfirmed" xml:space="preserve">
+    <value>نظر تأیید شد.</value>
+  </data>
+  <data name="Admin_CommentRemoved" xml:space="preserve">
+    <value>نظر حذف شد.</value>
+  </data>
+  <data name="Admin_Comments" xml:space="preserve">
+    <value>نظرها</value>
+  </data>
+  <data name="Admin_CommentsSubtitle" xml:space="preserve">
+    <value>نظرهای کاربران را تأیید یا رد کنید</value>
+  </data>
+  <data name="Admin_Confirm" xml:space="preserve">
+    <value>تأیید</value>
+  </data>
+  <data name="Admin_ConfirmDelete" xml:space="preserve">
+    <value>این مورد حذف می‌شود. ادامه می‌دهید؟</value>
+  </data>
+  <data name="Admin_ConfirmUnsubscribe" xml:space="preserve">
+    <value>این مشترک از خبرنامه خارج می‌شود. ادامه می‌دهید؟</value>
+  </data>
+  <data name="Admin_Confirmed" xml:space="preserve">
+    <value>تأییدشده</value>
+  </data>
+  <data name="Admin_ConfirmedRevenue" xml:space="preserve">
+    <value>درآمد تأییدشده</value>
+  </data>
+  <data name="Admin_ContentOverview" xml:space="preserve">
+    <value>نمای کلی محتوا</value>
+  </data>
+  <data name="Admin_Customer" xml:space="preserve">
+    <value>مشتری</value>
+  </data>
+  <data name="Admin_Dashboard" xml:space="preserve">
+    <value>داشبورد</value>
+  </data>
+  <data name="Admin_DashboardSubtitle" xml:space="preserve">
+    <value>نمای سریع وضعیت آژانس</value>
+  </data>
+  <data name="Admin_Date" xml:space="preserve">
+    <value>تاریخ</value>
+  </data>
+  <data name="Admin_Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Admin_Destination" xml:space="preserve">
+    <value>مقصد</value>
+  </data>
+  <data name="Admin_DisplayOrder" xml:space="preserve">
+    <value>ترتیب نمایش</value>
+  </data>
+  <data name="Admin_Draft" xml:space="preserve">
+    <value>پیش‌نویس</value>
+  </data>
+  <data name="Admin_Edit" xml:space="preserve">
+    <value>ویرایش</value>
+  </data>
+  <data name="Admin_EditFaq" xml:space="preserve">
+    <value>ویرایش پرسش</value>
+  </data>
+  <data name="Admin_FaqContentRequired" xml:space="preserve">
+    <value>پرسش و پاسخ را حداقل برای یک زبان پر کنید.</value>
+  </data>
+  <data name="Admin_FaqLanguageHint" xml:space="preserve">
+    <value>زبان‌هایی که خالی بمانند ذخیره نمی‌شوند. فهرست روبه‌رو فقط زبان جاری را نشان می‌دهد.</value>
+  </data>
+  <data name="Admin_FaqRemoved" xml:space="preserve">
+    <value>پرسش حذف شد.</value>
+  </data>
+  <data name="Admin_FaqSaved" xml:space="preserve">
+    <value>پرسش ذخیره شد.</value>
+  </data>
+  <data name="Admin_Faqs" xml:space="preserve">
+    <value>پرسش‌های متداول</value>
+  </data>
+  <data name="Admin_FaqsSubtitle" xml:space="preserve">
+    <value>پرسش‌ها را در هر چهار زبان مدیریت کنید</value>
+  </data>
+  <data name="Admin_Filter" xml:space="preserve">
+    <value>فیلتر</value>
+  </data>
+  <data name="Admin_Hotels" xml:space="preserve">
+    <value>هتل‌ها</value>
+  </data>
+  <data name="Admin_HotelsSubtitle" xml:space="preserve">
+    <value>هتل‌های ارائه‌شده در سایت</value>
+  </data>
+  <data name="Admin_Inactive" xml:space="preserve">
+    <value>غیرفعال</value>
+  </data>
+  <data name="Admin_IsReply" xml:space="preserve">
+    <value>پاسخ به نظر دیگر</value>
+  </data>
+  <data name="Admin_Language" xml:space="preserve">
+    <value>زبان</value>
+  </data>
+  <data name="Admin_Likes" xml:space="preserve">
+    <value>پسندها</value>
+  </data>
+  <data name="Admin_LoadFailed" xml:space="preserve">
+    <value>داده‌ها خوانده نشد.</value>
+  </data>
+  <data name="Admin_Menu" xml:space="preserve">
+    <value>منو</value>
+  </data>
+  <data name="Admin_MessageRemoved" xml:space="preserve">
+    <value>پیام حذف شد.</value>
+  </data>
+  <data name="Admin_Messages" xml:space="preserve">
+    <value>پیام‌ها</value>
+  </data>
+  <data name="Admin_MessagesSubtitle" xml:space="preserve">
+    <value>پیام‌های ارسالی از فرم تماس</value>
+  </data>
+  <data name="Admin_Name" xml:space="preserve">
+    <value>نام</value>
+  </data>
+  <data name="Admin_NavCatalog" xml:space="preserve">
+    <value>کاتالوگ</value>
+  </data>
+  <data name="Admin_NavCommunication" xml:space="preserve">
+    <value>ارتباطات</value>
+  </data>
+  <data name="Admin_NavContent" xml:space="preserve">
+    <value>محتوا</value>
+  </data>
+  <data name="Admin_NavOverview" xml:space="preserve">
+    <value>نمای کلی</value>
+  </data>
+  <data name="Admin_Newsletter" xml:space="preserve">
+    <value>خبرنامه</value>
+  </data>
+  <data name="Admin_NewsletterSubtitle" xml:space="preserve">
+    <value>کسانی که در خبرنامه عضو شده‌اند</value>
+  </data>
+  <data name="Admin_NoBlogs" xml:space="preserve">
+    <value>هنوز مقاله‌ای ثبت نشده است.</value>
+  </data>
+  <data name="Admin_NoBookings" xml:space="preserve">
+    <value>هنوز رزروی ثبت نشده است.</value>
+  </data>
+  <data name="Admin_NoChartData" xml:space="preserve">
+    <value>داده‌ای برای رسم نمودار وجود ندارد.</value>
+  </data>
+  <data name="Admin_NoComments" xml:space="preserve">
+    <value>هنوز نظری ثبت نشده است.</value>
+  </data>
+  <data name="Admin_NoFaqs" xml:space="preserve">
+    <value>هنوز پرسشی ثبت نشده است.</value>
+  </data>
+  <data name="Admin_NoHotels" xml:space="preserve">
+    <value>هنوز هتلی ثبت نشده است.</value>
+  </data>
+  <data name="Admin_NoMessages" xml:space="preserve">
+    <value>هنوز پیامی دریافت نشده است.</value>
+  </data>
+  <data name="Admin_NoSubscribers" xml:space="preserve">
+    <value>هنوز مشترکی ثبت نشده است.</value>
+  </data>
+  <data name="Admin_NoTours" xml:space="preserve">
+    <value>هنوز توری ثبت نشده است.</value>
+  </data>
+  <data name="Admin_NoUsers" xml:space="preserve">
+    <value>کاربری یافت نشد.</value>
+  </data>
+  <data name="Admin_NoVisas" xml:space="preserve">
+    <value>هنوز ویزایی ثبت نشده است.</value>
+  </data>
+  <data name="Admin_OnlyActive" xml:space="preserve">
+    <value>فقط فعال‌ها</value>
+  </data>
+  <data name="Admin_Pagination" xml:space="preserve">
+    <value>صفحه‌بندی</value>
+  </data>
+  <data name="Admin_PanelName" xml:space="preserve">
+    <value>پنل مدیریت</value>
+  </data>
+  <data name="Admin_Pending" xml:space="preserve">
+    <value>در انتظار</value>
+  </data>
+  <data name="Admin_Price" xml:space="preserve">
+    <value>قیمت</value>
+  </data>
+  <data name="Admin_Published" xml:space="preserve">
+    <value>منتشرشده</value>
+  </data>
+  <data name="Admin_RecentBookings" xml:space="preserve">
+    <value>رزروهای تازه</value>
+  </data>
+  <data name="Admin_RecentMessages" xml:space="preserve">
+    <value>پیام‌های تازه</value>
+  </data>
+  <data name="Admin_Reject" xml:space="preserve">
+    <value>رد</value>
+  </data>
+  <data name="Admin_Reset" xml:space="preserve">
+    <value>بازنشانی</value>
+  </data>
+  <data name="Admin_RevenueTrend" xml:space="preserve">
+    <value>روند درآمد</value>
+  </data>
+  <data name="Admin_RoleUser" xml:space="preserve">
+    <value>کاربر</value>
+  </data>
+  <data name="Admin_Roles" xml:space="preserve">
+    <value>نقش‌ها</value>
+  </data>
+  <data name="Admin_Save" xml:space="preserve">
+    <value>ذخیره</value>
+  </data>
+  <data name="Admin_SaveChanges" xml:space="preserve">
+    <value>ذخیره تغییرات</value>
+  </data>
+  <data name="Admin_SearchByTitle" xml:space="preserve">
+    <value>جست‌وجو بر اساس عنوان</value>
+  </data>
+  <data name="Admin_SearchUser" xml:space="preserve">
+    <value>نام، نام کاربری یا تلفن</value>
+  </data>
+  <data name="Admin_Section" xml:space="preserve">
+    <value>بخش</value>
+  </data>
+  <data name="Admin_Status" xml:space="preserve">
+    <value>وضعیت</value>
+  </data>
+  <data name="Admin_SubscriberRemoved" xml:space="preserve">
+    <value>مشترک از خبرنامه خارج شد.</value>
+  </data>
+  <data name="Admin_Subscribers" xml:space="preserve">
+    <value>مشترکان</value>
+  </data>
+  <data name="Admin_Title" xml:space="preserve">
+    <value>عنوان</value>
+  </data>
+  <data name="Admin_TotalBookings" xml:space="preserve">
+    <value>کل رزروها</value>
+  </data>
+  <data name="Admin_TotalPassengers" xml:space="preserve">
+    <value>نفرات رزروشده</value>
+  </data>
+  <data name="Admin_TotalRecords" xml:space="preserve">
+    <value>تعداد کل</value>
+  </data>
+  <data name="Admin_Tours" xml:space="preserve">
+    <value>تورها</value>
+  </data>
+  <data name="Admin_ToursSubtitle" xml:space="preserve">
+    <value>تورهای ارائه‌شده در سایت</value>
+  </data>
+  <data name="Admin_Travelers" xml:space="preserve">
+    <value>مسافران</value>
+  </data>
+  <data name="Admin_TravelersSubtitle" xml:space="preserve">
+    <value>کاربران ثبت‌شده و نقش‌های آن‌ها</value>
+  </data>
+  <data name="Admin_UnknownUser" xml:space="preserve">
+    <value>کاربر ناشناس</value>
+  </data>
+  <data name="Admin_Unsubscribe" xml:space="preserve">
+    <value>خروج از خبرنامه</value>
+  </data>
+  <data name="Admin_Unsubscribed" xml:space="preserve">
+    <value>خارج‌شده</value>
+  </data>
+  <data name="Admin_User" xml:space="preserve">
+    <value>کاربر</value>
+  </data>
+  <data name="Admin_ViewAll" xml:space="preserve">
+    <value>مشاهده همه</value>
+  </data>
+  <data name="Admin_ViewOnSite" xml:space="preserve">
+    <value>مشاهده در سایت</value>
+  </data>
+  <data name="Admin_ViewSite" xml:space="preserve">
+    <value>باز کردن سایت</value>
+  </data>
+  <data name="Admin_Visas" xml:space="preserve">
+    <value>ویزاها</value>
+  </data>
+  <data name="Admin_VisasSubtitle" xml:space="preserve">
+    <value>خدمات ویزای ارائه‌شده در سایت</value>
+  </data>
+  <data name="Faq_Answer" xml:space="preserve">
+    <value>پاسخ</value>
+  </data>
+  <data name="Faq_Question" xml:space="preserve">
+    <value>پرسش</value>
+  </data>
+  <data name="CommentKeyGroupType_Blog" xml:space="preserve">
+    <value>مقاله</value>
+  </data>
+  <data name="CommentKeyGroupType_Hotel" xml:space="preserve">
+    <value>هتل</value>
+  </data>
+  <data name="CommentKeyGroupType_Tour" xml:space="preserve">
+    <value>تور</value>
+  </data>
+  <data name="Admin_Email" xml:space="preserve">
+    <value>ایمیل</value>
+  </data>
+  <data name="Admin_Message" xml:space="preserve">
+    <value>پیام</value>
+  </data>
+  <data name="Promo_Headline" xml:space="preserve">
+    <value>فروش فصلی سفر: تا ۳۰٪* تخفیف روی پیشنهادهای روزانه!</value>
+  </data>
+  <data name="Promo_Cta" xml:space="preserve">
+    <value>مشاهده تورها</value>
+  </data>
+  <data name="Footer_CallUs" xml:space="preserve">
+    <value>تماس با ما</value>
+  </data>
+  <data name="Footer_EmailUs" xml:space="preserve">
+    <value>ارسال ایمیل</value>
+  </data>
+  <data name="Footer_Address" xml:space="preserve">
+    <value>نشانی</value>
+  </data>
+  <data name="Footer_InstagramFeed" xml:space="preserve">
+    <value>اینستاگرام ما</value>
+  </data>
+  <data name="Footer_AboutTitle" xml:space="preserve">
+    <value>ما که هستیم</value>
+  </data>
+  <data name="Footer_AboutText" xml:space="preserve">
+    <value>همراه کامل سفر شما، از برنامه‌ریزی و رزرو گرفته تا کاوش و لذت بردن از هر لحظه.</value>
+  </data>
+  <data name="Footer_PaymentMethods" xml:space="preserve">
+    <value>روش‌های پرداخت</value>
+  </data>
+  <data name="Footer_Copyright" xml:space="preserve">
+    <value>© آژانس مسافرتی سلستیال. تمامی حقوق محفوظ است.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>درباره ما</value>
+  </data>
+  <data name="About_YearsExperience" xml:space="preserve">
+    <value>سال تجربه</value>
+  </data>
+  <data name="About_SinceHeading" xml:space="preserve">
+    <value>همسفر شما از سال ۲۰۰۶</value>
+  </data>
+  <data name="About_MissionText1" xml:space="preserve">
+    <value>ماموریت ما گرد هم آوردن علاقه‌مندان به سفر از طریق پلتفرم ماجراجویی سازمان‌یافته‌ی ما است و پیوند دادن آن‌ها با اپراتورهای خبره‌ای که تجربه‌های چندروزه‌ی فراموش‌نشدنی طراحی می‌کنند.</value>
+  </data>
+  <data name="About_MissionText2" xml:space="preserve">
+    <value>تیم متخصصان ما یک برنامه‌ی سفر شخصی متناسب با سلیقه‌ی شما می‌سازد و مطمئن می‌شود هر لحظه از سفرتان به‌یادماندنی باشد.</value>
+  </data>
+  <data name="About_GlobalBranches" xml:space="preserve">
+    <value>شعبه‌های جهانی</value>
+  </data>
+  <data name="About_DestinationsCovered" xml:space="preserve">
+    <value>مقصدهای تحت پوشش</value>
+  </data>
+  <data name="About_HappyClients" xml:space="preserve">
+    <value>مشتریان راضی</value>
+  </data>
+  <data name="About_JoinText" xml:space="preserve">
+    <value>همین امروز به ما بپیوندید و تورها، فعالیت‌ها و بلیت‌های جاذبه‌های خود را معرفی کنید.</value>
+  </data>
+  <data name="About_JoinCta" xml:space="preserve">
+    <value>به ما بپیوندید</value>
+  </data>
+  <data name="About_WhyUsLabel" xml:space="preserve">
+    <value>چرا ما؟</value>
+  </data>
+  <data name="About_WhyUsTitle" xml:space="preserve">
+    <value>شریک سفر مورد اعتماد شما</value>
+  </data>
+  <data name="About_WhyUsText" xml:space="preserve">
+    <value>بیش از ۲۰ سال پیشرو در ماجراجویی‌های گروهی کوچک. ببینید چگونه آینده‌ی سفر را بازتعریف می‌کنیم.</value>
+  </data>
+  <data name="About_Feature1Title" xml:space="preserve">
+    <value>پشتیبانی ۲۴ ساعته</value>
+  </data>
+  <data name="About_Feature2Title" xml:space="preserve">
+    <value>خدمات قابل اعتماد</value>
+  </data>
+  <data name="About_Feature3Title" xml:space="preserve">
+    <value>رزرو آسان</value>
+  </data>
+  <data name="About_Feature4Title" xml:space="preserve">
+    <value>برنامه‌های سفر سنجیده</value>
+  </data>
+  <data name="About_Feature5Title" xml:space="preserve">
+    <value>کارشناسان مقصد</value>
+  </data>
+  <data name="About_Feature6Title" xml:space="preserve">
+    <value>پیشنهادهای ویژه</value>
+  </data>
+  <data name="About_FeatureText" xml:space="preserve">
+    <value>برنامه‌های سفر متناسب با ترجیحات و نیازهای شما.</value>
+  </data>
+  <data name="About_TestimonialsLabel" xml:space="preserve">
+    <value>نظر مسافران</value>
+  </data>
+  <data name="About_TestimonialsTitle" xml:space="preserve">
+    <value>مسافران ما چه می‌گویند</value>
+  </data>
+  <data name="About_TestimonialText" xml:space="preserve">
+    <value>به لطف این آژانس، تعطیلات ما بدون استرس و فراموش‌نشدنی بود. روند رزرو ساده بود و پیشنهادهای هتل عالی بودند. سفر بعدی‌مان را هم حتماً با آن‌ها رزرو می‌کنیم.</value>
+  </data>
+  <data name="About_TestimonialAuthor" xml:space="preserve">
+    <value>پوریا میرزایی</value>
+  </data>
+  <data name="About_TestimonialRole" xml:space="preserve">
+    <value>عکاس</value>
+  </data>
+  <data name="About_StatDestinations" xml:space="preserve">
+    <value>مقصدهای برتر</value>
+  </data>
+  <data name="About_StatTravelers" xml:space="preserve">
+    <value>مسافران راضی</value>
+  </data>
+  <data name="About_StatReviews" xml:space="preserve">
+    <value>نظرهای مثبت</value>
+  </data>
+  <data name="About_StatTours" xml:space="preserve">
+    <value>تورهای برگزارشده</value>
+  </data>
+  <data name="About_TeamLabel" xml:space="preserve">
+    <value>راهنمایان تور</value>
+  </data>
+  <data name="About_TeamTitle" xml:space="preserve">
+    <value>با تیم متخصص ما آشنا شوید</value>
+  </data>
+  <data name="About_RolePlanner" xml:space="preserve">
+    <value>برنامه‌ریز تور</value>
+  </data>
+  <data name="About_RoleGuide" xml:space="preserve">
+    <value>راهنمای تور</value>
+  </data>
+  <data name="About_RoleFinance" xml:space="preserve">
+    <value>مسئول مالی</value>
+  </data>
+  <data name="About_Member1" xml:space="preserve">
+    <value>ایلیا میرزایی</value>
+  </data>
+  <data name="About_Member2" xml:space="preserve">
+    <value>نسترن سلطانی</value>
+  </data>
+  <data name="About_Member3" xml:space="preserve">
+    <value>ارسلان رضایی</value>
+  </data>
+  <data name="About_BlogLabel" xml:space="preserve">
+    <value>مقاله‌های ما</value>
+  </data>
+  <data name="About_BlogTitle" xml:space="preserve">
+    <value>تازه‌ترین اخبار و نکته‌های سفر</value>
+  </data>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>، </value>
+  </data>
+  <data name="Home_HeroLabel" xml:space="preserve">
+    <value>ماجراجویی در انتظار شماست</value>
+  </data>
+  <data name="Home_HeroTitle" xml:space="preserve">
+    <value>جهان را یک ماجراجویی در هر بار کشف کنید</value>
+  </data>
+  <data name="Home_HeroText" xml:space="preserve">
+    <value>با ما تا ۴۰٪ در بهترین جاذبه‌ها، تورها و فعالیت‌ها صرفه‌جویی کنید.</value>
+  </data>
+  <data name="Home_HeroCta" xml:space="preserve">
+    <value>مشاهده تورها</value>
+  </data>
+  <data name="Home_ExperienceLabel" xml:space="preserve">
+    <value>با ما تجربه کنید</value>
+  </data>
+  <data name="Home_ExperienceTitle" xml:space="preserve">
+    <value>تجربه‌هایی فراتر از یک تور معمولی</value>
+  </data>
+  <data name="Home_Activity1" xml:space="preserve">
+    <value>بانجی جامپینگ</value>
+  </data>
+  <data name="Home_Activity2" xml:space="preserve">
+    <value>قایق‌سواری</value>
+  </data>
+  <data name="Home_Activity3" xml:space="preserve">
+    <value>پاراگلایدر</value>
+  </data>
+  <data name="Home_Activity4" xml:space="preserve">
+    <value>کوه‌نوردی</value>
+  </data>
+  <data name="Home_ActivityText" xml:space="preserve">
+    <value>تجربه‌ای هیجان‌انگیز که راهنمایان متخصص ما برنامه‌ریزی و اجرا می‌کنند.</value>
+  </data>
+  <data name="Home_AboutTitle" xml:space="preserve">
+    <value>هدف ما ارائه‌ی بهترین راهکارهای سفر است</value>
+  </data>
+  <data name="Home_Pillar1Title" xml:space="preserve">
+    <value>اولویت با ایمنی</value>
+  </data>
+  <data name="Home_Pillar1Text" xml:space="preserve">
+    <value>در هر ماجراجویی، ایمنی اولین اولویت ماست.</value>
+  </data>
+  <data name="Home_Pillar2Title" xml:space="preserve">
+    <value>راهنمایان مورد اعتماد</value>
+  </data>
+  <data name="Home_Pillar2Text" xml:space="preserve">
+    <value>راهنمایان باتجربه‌ای که در هر سفر همراه شما هستند.</value>
+  </data>
+  <data name="Home_Pillar3Title" xml:space="preserve">
+    <value>صرفه‌جویی در زمان</value>
+  </data>
+  <data name="Home_Pillar3Text" xml:space="preserve">
+    <value>برنامه‌های سنجیده‌ای که در وقت و انرژی شما صرفه‌جویی می‌کند.</value>
+  </data>
+  <data name="Home_ServicesLabel" xml:space="preserve">
+    <value>خدمات تور</value>
+  </data>
+  <data name="Home_ServicesTitle" xml:space="preserve">
+    <value>هر آنچه برای یک سفر عالی لازم دارید</value>
+  </data>
+  <data name="Home_AllTours" xml:space="preserve">
+    <value>همه‌ی تورها</value>
+  </data>
+  <data name="Home_RoleDirector" xml:space="preserve">
+    <value>کارگردان</value>
+  </data>
+  <data name="Home_RoleDesigner" xml:space="preserve">
+    <value>طراح</value>
+  </data>
+  <data name="Home_BestLabel" xml:space="preserve">
+    <value>ما بهترینیم</value>
+  </data>
+  <data name="Home_BestTitle" xml:space="preserve">
+    <value>ببینید چه چیزی ما را در سفر و گردشگری بهترین می‌کند</value>
+  </data>
+  <data name="Home_BestText" xml:space="preserve">
+    <value>آگاه و ایمن بمانید</value>
+  </data>
+  <data name="Home_Benefit1Title" xml:space="preserve">
+    <value>بهترین قیمت</value>
+  </data>
+  <data name="Home_Benefit1Text" xml:space="preserve">
+    <value>قیمت‌هایی بی‌رقیب برای ماجراجویی‌های فراموش‌نشدنی.</value>
+  </data>
+  <data name="Home_Benefit2Title" xml:space="preserve">
+    <value>دسترسی جهانی</value>
+  </data>
+  <data name="Home_Benefit2Text" xml:space="preserve">
+    <value>با پوشش جهانی ما همه‌جا را کشف کنید.</value>
+  </data>
+  <data name="Home_Benefit3Title" xml:space="preserve">
+    <value>سریع‌ترین رزرو</value>
+  </data>
+  <data name="Home_Benefit3Text" xml:space="preserve">
+    <value>سفر بعدی‌تان را تنها در چند گام رزرو کنید.</value>
+  </data>
+  <data name="Home_Benefit4Title" xml:space="preserve">
+    <value>راهنمایی تخصصی</value>
+  </data>
+  <data name="Home_Benefit4Text" xml:space="preserve">
+    <value>تفاوت راهنمایی تخصصی را حس کنید.</value>
+  </data>
+  <data name="Home_VisaLabel" xml:space="preserve">
+    <value>خدمات ویزا</value>
+  </data>
+  <data name="Home_VisaTitle" xml:space="preserve">
+    <value>شریک مورد اعتماد شما برای خدمات ویزای بی‌دردسر</value>
+  </data>
 </root>

@@ -690,4 +690,622 @@
   <data name="Tour_PlanDayCount" xml:space="preserve">
     <value>{0} дней</value>
   </data>
+  <data name="Admin_Actions" xml:space="preserve">
+    <value>Действия</value>
+  </data>
+  <data name="Admin_Active" xml:space="preserve">
+    <value>Активен</value>
+  </data>
+  <data name="Admin_Add" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="Admin_AddFaq" xml:space="preserve">
+    <value>Новый вопрос</value>
+  </data>
+  <data name="Admin_All" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="Admin_AllStatuses" xml:space="preserve">
+    <value>Все статусы</value>
+  </data>
+  <data name="Admin_Amount" xml:space="preserve">
+    <value>Сумма</value>
+  </data>
+  <data name="Admin_Author" xml:space="preserve">
+    <value>Автор</value>
+  </data>
+  <data name="Admin_Blogs" xml:space="preserve">
+    <value>Статьи</value>
+  </data>
+  <data name="Admin_BlogsSubtitle" xml:space="preserve">
+    <value>Опубликованные статьи и их авторы</value>
+  </data>
+  <data name="Admin_BookingCode" xml:space="preserve">
+    <value>Код брони</value>
+  </data>
+  <data name="Admin_BookingCount" xml:space="preserve">
+    <value>Брони</value>
+  </data>
+  <data name="Admin_BookingStatusShare" xml:space="preserve">
+    <value>Брони по статусу</value>
+  </data>
+  <data name="Admin_BookingStatusUpdated" xml:space="preserve">
+    <value>Статус брони обновлён.</value>
+  </data>
+  <data name="Admin_BookingTrend" xml:space="preserve">
+    <value>Динамика броней</value>
+  </data>
+  <data name="Admin_Bookings" xml:space="preserve">
+    <value>Брони</value>
+  </data>
+  <data name="Admin_BookingsSubtitle" xml:space="preserve">
+    <value>Просматривайте брони и меняйте их статус</value>
+  </data>
+  <data name="Admin_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Admin_Category" xml:space="preserve">
+    <value>Категория</value>
+  </data>
+  <data name="Admin_CommentConfirmed" xml:space="preserve">
+    <value>Комментарий одобрен.</value>
+  </data>
+  <data name="Admin_CommentRemoved" xml:space="preserve">
+    <value>Комментарий удалён.</value>
+  </data>
+  <data name="Admin_Comments" xml:space="preserve">
+    <value>Комментарии</value>
+  </data>
+  <data name="Admin_CommentsSubtitle" xml:space="preserve">
+    <value>Одобряйте или отклоняйте комментарии посетителей</value>
+  </data>
+  <data name="Admin_Confirm" xml:space="preserve">
+    <value>Одобрить</value>
+  </data>
+  <data name="Admin_ConfirmDelete" xml:space="preserve">
+    <value>Этот элемент будет удалён. Продолжить?</value>
+  </data>
+  <data name="Admin_ConfirmUnsubscribe" xml:space="preserve">
+    <value>Подписчик будет отписан. Продолжить?</value>
+  </data>
+  <data name="Admin_Confirmed" xml:space="preserve">
+    <value>Одобрено</value>
+  </data>
+  <data name="Admin_ConfirmedRevenue" xml:space="preserve">
+    <value>Подтверждённый доход</value>
+  </data>
+  <data name="Admin_ContentOverview" xml:space="preserve">
+    <value>Обзор контента</value>
+  </data>
+  <data name="Admin_Customer" xml:space="preserve">
+    <value>Клиент</value>
+  </data>
+  <data name="Admin_Dashboard" xml:space="preserve">
+    <value>Панель</value>
+  </data>
+  <data name="Admin_DashboardSubtitle" xml:space="preserve">
+    <value>Краткий обзор агентства</value>
+  </data>
+  <data name="Admin_Date" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+  <data name="Admin_Delete" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="Admin_Destination" xml:space="preserve">
+    <value>Направление</value>
+  </data>
+  <data name="Admin_DisplayOrder" xml:space="preserve">
+    <value>Порядок отображения</value>
+  </data>
+  <data name="Admin_Draft" xml:space="preserve">
+    <value>Черновик</value>
+  </data>
+  <data name="Admin_Edit" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="Admin_EditFaq" xml:space="preserve">
+    <value>Изменить вопрос</value>
+  </data>
+  <data name="Admin_FaqContentRequired" xml:space="preserve">
+    <value>Заполните вопрос и ответ хотя бы для одного языка.</value>
+  </data>
+  <data name="Admin_FaqLanguageHint" xml:space="preserve">
+    <value>Незаполненные языки не сохраняются. В списке показан только текущий язык.</value>
+  </data>
+  <data name="Admin_FaqRemoved" xml:space="preserve">
+    <value>Вопрос удалён.</value>
+  </data>
+  <data name="Admin_FaqSaved" xml:space="preserve">
+    <value>Вопрос сохранён.</value>
+  </data>
+  <data name="Admin_Faqs" xml:space="preserve">
+    <value>Вопросы и ответы</value>
+  </data>
+  <data name="Admin_FaqsSubtitle" xml:space="preserve">
+    <value>Управляйте вопросами на четырёх языках</value>
+  </data>
+  <data name="Admin_Filter" xml:space="preserve">
+    <value>Фильтр</value>
+  </data>
+  <data name="Admin_Hotels" xml:space="preserve">
+    <value>Отели</value>
+  </data>
+  <data name="Admin_HotelsSubtitle" xml:space="preserve">
+    <value>Отели, представленные на сайте</value>
+  </data>
+  <data name="Admin_Inactive" xml:space="preserve">
+    <value>Неактивен</value>
+  </data>
+  <data name="Admin_IsReply" xml:space="preserve">
+    <value>Ответ на другой комментарий</value>
+  </data>
+  <data name="Admin_Language" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Admin_Likes" xml:space="preserve">
+    <value>Лайки</value>
+  </data>
+  <data name="Admin_LoadFailed" xml:space="preserve">
+    <value>Не удалось загрузить данные.</value>
+  </data>
+  <data name="Admin_Menu" xml:space="preserve">
+    <value>Меню</value>
+  </data>
+  <data name="Admin_MessageRemoved" xml:space="preserve">
+    <value>Сообщение удалено.</value>
+  </data>
+  <data name="Admin_Messages" xml:space="preserve">
+    <value>Сообщения</value>
+  </data>
+  <data name="Admin_MessagesSubtitle" xml:space="preserve">
+    <value>Сообщения из формы обратной связи</value>
+  </data>
+  <data name="Admin_Name" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="Admin_NavCatalog" xml:space="preserve">
+    <value>Каталог</value>
+  </data>
+  <data name="Admin_NavCommunication" xml:space="preserve">
+    <value>Коммуникации</value>
+  </data>
+  <data name="Admin_NavContent" xml:space="preserve">
+    <value>Контент</value>
+  </data>
+  <data name="Admin_NavOverview" xml:space="preserve">
+    <value>Обзор</value>
+  </data>
+  <data name="Admin_Newsletter" xml:space="preserve">
+    <value>Рассылка</value>
+  </data>
+  <data name="Admin_NewsletterSubtitle" xml:space="preserve">
+    <value>Подписчики рассылки</value>
+  </data>
+  <data name="Admin_NoBlogs" xml:space="preserve">
+    <value>Статей пока нет.</value>
+  </data>
+  <data name="Admin_NoBookings" xml:space="preserve">
+    <value>Броней пока нет.</value>
+  </data>
+  <data name="Admin_NoChartData" xml:space="preserve">
+    <value>Недостаточно данных для графика.</value>
+  </data>
+  <data name="Admin_NoComments" xml:space="preserve">
+    <value>Комментариев пока нет.</value>
+  </data>
+  <data name="Admin_NoFaqs" xml:space="preserve">
+    <value>Вопросов пока нет.</value>
+  </data>
+  <data name="Admin_NoHotels" xml:space="preserve">
+    <value>Отелей пока нет.</value>
+  </data>
+  <data name="Admin_NoMessages" xml:space="preserve">
+    <value>Сообщений пока нет.</value>
+  </data>
+  <data name="Admin_NoSubscribers" xml:space="preserve">
+    <value>Подписчиков пока нет.</value>
+  </data>
+  <data name="Admin_NoTours" xml:space="preserve">
+    <value>Туров пока нет.</value>
+  </data>
+  <data name="Admin_NoUsers" xml:space="preserve">
+    <value>Пользователи не найдены.</value>
+  </data>
+  <data name="Admin_NoVisas" xml:space="preserve">
+    <value>Виз пока нет.</value>
+  </data>
+  <data name="Admin_OnlyActive" xml:space="preserve">
+    <value>Только активные</value>
+  </data>
+  <data name="Admin_Pagination" xml:space="preserve">
+    <value>Пагинация</value>
+  </data>
+  <data name="Admin_PanelName" xml:space="preserve">
+    <value>Админ-панель</value>
+  </data>
+  <data name="Admin_Pending" xml:space="preserve">
+    <value>Ожидает</value>
+  </data>
+  <data name="Admin_Price" xml:space="preserve">
+    <value>Цена</value>
+  </data>
+  <data name="Admin_Published" xml:space="preserve">
+    <value>Опубликовано</value>
+  </data>
+  <data name="Admin_RecentBookings" xml:space="preserve">
+    <value>Последние брони</value>
+  </data>
+  <data name="Admin_RecentMessages" xml:space="preserve">
+    <value>Последние сообщения</value>
+  </data>
+  <data name="Admin_Reject" xml:space="preserve">
+    <value>Отклонить</value>
+  </data>
+  <data name="Admin_Reset" xml:space="preserve">
+    <value>Сбросить</value>
+  </data>
+  <data name="Admin_RevenueTrend" xml:space="preserve">
+    <value>Динамика дохода</value>
+  </data>
+  <data name="Admin_RoleUser" xml:space="preserve">
+    <value>Пользователь</value>
+  </data>
+  <data name="Admin_Roles" xml:space="preserve">
+    <value>Роли</value>
+  </data>
+  <data name="Admin_Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Admin_SaveChanges" xml:space="preserve">
+    <value>Сохранить изменения</value>
+  </data>
+  <data name="Admin_SearchByTitle" xml:space="preserve">
+    <value>Поиск по названию</value>
+  </data>
+  <data name="Admin_SearchUser" xml:space="preserve">
+    <value>Имя, логин или телефон</value>
+  </data>
+  <data name="Admin_Section" xml:space="preserve">
+    <value>Раздел</value>
+  </data>
+  <data name="Admin_Status" xml:space="preserve">
+    <value>Статус</value>
+  </data>
+  <data name="Admin_SubscriberRemoved" xml:space="preserve">
+    <value>Подписчик отписан.</value>
+  </data>
+  <data name="Admin_Subscribers" xml:space="preserve">
+    <value>Подписчики</value>
+  </data>
+  <data name="Admin_Title" xml:space="preserve">
+    <value>Заголовок</value>
+  </data>
+  <data name="Admin_TotalBookings" xml:space="preserve">
+    <value>Всего броней</value>
+  </data>
+  <data name="Admin_TotalPassengers" xml:space="preserve">
+    <value>Пассажиры</value>
+  </data>
+  <data name="Admin_TotalRecords" xml:space="preserve">
+    <value>Всего</value>
+  </data>
+  <data name="Admin_Tours" xml:space="preserve">
+    <value>Туры</value>
+  </data>
+  <data name="Admin_ToursSubtitle" xml:space="preserve">
+    <value>Туры, представленные на сайте</value>
+  </data>
+  <data name="Admin_Travelers" xml:space="preserve">
+    <value>Путешественники</value>
+  </data>
+  <data name="Admin_TravelersSubtitle" xml:space="preserve">
+    <value>Зарегистрированные пользователи и их роли</value>
+  </data>
+  <data name="Admin_UnknownUser" xml:space="preserve">
+    <value>Неизвестный пользователь</value>
+  </data>
+  <data name="Admin_Unsubscribe" xml:space="preserve">
+    <value>Отписать</value>
+  </data>
+  <data name="Admin_Unsubscribed" xml:space="preserve">
+    <value>Отписан</value>
+  </data>
+  <data name="Admin_User" xml:space="preserve">
+    <value>Пользователь</value>
+  </data>
+  <data name="Admin_ViewAll" xml:space="preserve">
+    <value>Показать все</value>
+  </data>
+  <data name="Admin_ViewOnSite" xml:space="preserve">
+    <value>Открыть на сайте</value>
+  </data>
+  <data name="Admin_ViewSite" xml:space="preserve">
+    <value>Открыть сайт</value>
+  </data>
+  <data name="Admin_Visas" xml:space="preserve">
+    <value>Визы</value>
+  </data>
+  <data name="Admin_VisasSubtitle" xml:space="preserve">
+    <value>Визовые услуги на сайте</value>
+  </data>
+  <data name="Faq_Answer" xml:space="preserve">
+    <value>Ответ</value>
+  </data>
+  <data name="Faq_Question" xml:space="preserve">
+    <value>Вопрос</value>
+  </data>
+  <data name="CommentKeyGroupType_Blog" xml:space="preserve">
+    <value>Статья</value>
+  </data>
+  <data name="CommentKeyGroupType_Hotel" xml:space="preserve">
+    <value>Отель</value>
+  </data>
+  <data name="CommentKeyGroupType_Tour" xml:space="preserve">
+    <value>Тур</value>
+  </data>
+  <data name="Admin_Email" xml:space="preserve">
+    <value>Эл. почта</value>
+  </data>
+  <data name="Admin_Message" xml:space="preserve">
+    <value>Сообщение</value>
+  </data>
+  <data name="Promo_Headline" xml:space="preserve">
+    <value>Сезонная распродажа: скидки до 30%* на ежедневные предложения!</value>
+  </data>
+  <data name="Promo_Cta" xml:space="preserve">
+    <value>Смотреть туры</value>
+  </data>
+  <data name="Footer_CallUs" xml:space="preserve">
+    <value>Позвоните нам</value>
+  </data>
+  <data name="Footer_EmailUs" xml:space="preserve">
+    <value>Напишите нам</value>
+  </data>
+  <data name="Footer_Address" xml:space="preserve">
+    <value>Адрес</value>
+  </data>
+  <data name="Footer_InstagramFeed" xml:space="preserve">
+    <value>Instagram</value>
+  </data>
+  <data name="Footer_AboutTitle" xml:space="preserve">
+    <value>О нас</value>
+  </data>
+  <data name="Footer_AboutText" xml:space="preserve">
+    <value>Ваш надёжный спутник в путешествии — от планирования и бронирования до впечатлений.</value>
+  </data>
+  <data name="Footer_PaymentMethods" xml:space="preserve">
+    <value>Способы оплаты</value>
+  </data>
+  <data name="Footer_Copyright" xml:space="preserve">
+    <value>© Туристическое агентство Celestial. Все права защищены.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>О нас</value>
+  </data>
+  <data name="About_YearsExperience" xml:space="preserve">
+    <value>лет опыта</value>
+  </data>
+  <data name="About_SinceHeading" xml:space="preserve">
+    <value>Путешествуем вместе с 2006 года</value>
+  </data>
+  <data name="About_MissionText1" xml:space="preserve">
+    <value>Наша миссия — объединять любителей путешествий на одной платформе и связывать их с опытными организаторами незабываемых маршрутов.</value>
+  </data>
+  <data name="About_MissionText2" xml:space="preserve">
+    <value>Наша команда специалистов составит персональный маршрут под ваши предпочтения и сделает каждый момент запоминающимся.</value>
+  </data>
+  <data name="About_GlobalBranches" xml:space="preserve">
+    <value>Офисы по миру</value>
+  </data>
+  <data name="About_DestinationsCovered" xml:space="preserve">
+    <value>Охваченные направления</value>
+  </data>
+  <data name="About_HappyClients" xml:space="preserve">
+    <value>Довольные клиенты</value>
+  </data>
+  <data name="About_JoinText" xml:space="preserve">
+    <value>Присоединяйтесь сегодня и размещайте свои туры, активности и билеты.</value>
+  </data>
+  <data name="About_JoinCta" xml:space="preserve">
+    <value>Присоединиться</value>
+  </data>
+  <data name="About_WhyUsLabel" xml:space="preserve">
+    <value>Почему мы?</value>
+  </data>
+  <data name="About_WhyUsTitle" xml:space="preserve">
+    <value>Ваш надёжный партнёр в путешествиях</value>
+  </data>
+  <data name="About_WhyUsText" xml:space="preserve">
+    <value>Более 20 лет мы организуем путешествия для небольших групп и меняем представление о поездках.</value>
+  </data>
+  <data name="About_Feature1Title" xml:space="preserve">
+    <value>Поддержка 24/7</value>
+  </data>
+  <data name="About_Feature2Title" xml:space="preserve">
+    <value>Надёжный сервис</value>
+  </data>
+  <data name="About_Feature3Title" xml:space="preserve">
+    <value>Простое бронирование</value>
+  </data>
+  <data name="About_Feature4Title" xml:space="preserve">
+    <value>Продуманные маршруты</value>
+  </data>
+  <data name="About_Feature5Title" xml:space="preserve">
+    <value>Эксперты по направлениям</value>
+  </data>
+  <data name="About_Feature6Title" xml:space="preserve">
+    <value>Эксклюзивные предложения</value>
+  </data>
+  <data name="About_FeatureText" xml:space="preserve">
+    <value>Маршруты, составленные под ваши предпочтения.</value>
+  </data>
+  <data name="About_TestimonialsLabel" xml:space="preserve">
+    <value>Отзывы</value>
+  </data>
+  <data name="About_TestimonialsTitle" xml:space="preserve">
+    <value>Что говорят наши путешественники</value>
+  </data>
+  <data name="About_TestimonialText" xml:space="preserve">
+    <value>Благодаря агентству отпуск прошёл спокойно и незабываемо. Бронирование было простым, отели — отличные. Следующую поездку снова закажем у них.</value>
+  </data>
+  <data name="About_TestimonialAuthor" xml:space="preserve">
+    <value>Поурия Мирзаи</value>
+  </data>
+  <data name="About_TestimonialRole" xml:space="preserve">
+    <value>Фотограф</value>
+  </data>
+  <data name="About_StatDestinations" xml:space="preserve">
+    <value>Популярные направления</value>
+  </data>
+  <data name="About_StatTravelers" xml:space="preserve">
+    <value>Довольные путешественники</value>
+  </data>
+  <data name="About_StatReviews" xml:space="preserve">
+    <value>Положительные отзывы</value>
+  </data>
+  <data name="About_StatTours" xml:space="preserve">
+    <value>Завершённые туры</value>
+  </data>
+  <data name="About_TeamLabel" xml:space="preserve">
+    <value>Гиды</value>
+  </data>
+  <data name="About_TeamTitle" xml:space="preserve">
+    <value>Познакомьтесь с нашей командой</value>
+  </data>
+  <data name="About_RolePlanner" xml:space="preserve">
+    <value>Планировщик туров</value>
+  </data>
+  <data name="About_RoleGuide" xml:space="preserve">
+    <value>Гид</value>
+  </data>
+  <data name="About_RoleFinance" xml:space="preserve">
+    <value>Финансовый специалист</value>
+  </data>
+  <data name="About_Member1" xml:space="preserve">
+    <value>Илия Мирзаи</value>
+  </data>
+  <data name="About_Member2" xml:space="preserve">
+    <value>Настаран Солтани</value>
+  </data>
+  <data name="About_Member3" xml:space="preserve">
+    <value>Арсалан Резаи</value>
+  </data>
+  <data name="About_BlogLabel" xml:space="preserve">
+    <value>Наши статьи</value>
+  </data>
+  <data name="About_BlogTitle" xml:space="preserve">
+    <value>Новости и советы для путешествий</value>
+  </data>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>,</value>
+  </data>
+  <data name="Home_HeroLabel" xml:space="preserve">
+    <value>Приключение ждёт</value>
+  </data>
+  <data name="Home_HeroTitle" xml:space="preserve">
+    <value>Открывайте мир — шаг за шагом</value>
+  </data>
+  <data name="Home_HeroText" xml:space="preserve">
+    <value>Экономьте до 40% на лучших экскурсиях, турах и активностях.</value>
+  </data>
+  <data name="Home_HeroCta" xml:space="preserve">
+    <value>Смотреть туры</value>
+  </data>
+  <data name="Home_ExperienceLabel" xml:space="preserve">
+    <value>Путешествуйте с нами</value>
+  </data>
+  <data name="Home_ExperienceTitle" xml:space="preserve">
+    <value>Впечатления за рамками обычного тура</value>
+  </data>
+  <data name="Home_Activity1" xml:space="preserve">
+    <value>Банджи-джампинг</value>
+  </data>
+  <data name="Home_Activity2" xml:space="preserve">
+    <value>Катание на лодке</value>
+  </data>
+  <data name="Home_Activity3" xml:space="preserve">
+    <value>Параглайдинг</value>
+  </data>
+  <data name="Home_Activity4" xml:space="preserve">
+    <value>Альпинизм</value>
+  </data>
+  <data name="Home_ActivityText" xml:space="preserve">
+    <value>Яркое впечатление, организованное нашими опытными гидами.</value>
+  </data>
+  <data name="Home_AboutTitle" xml:space="preserve">
+    <value>Наша цель — лучшие решения для путешествий</value>
+  </data>
+  <data name="Home_Pillar1Title" xml:space="preserve">
+    <value>Безопасность прежде всего</value>
+  </data>
+  <data name="Home_Pillar1Text" xml:space="preserve">
+    <value>Безопасность — наш главный приоритет.</value>
+  </data>
+  <data name="Home_Pillar2Title" xml:space="preserve">
+    <value>Надёжные гиды</value>
+  </data>
+  <data name="Home_Pillar2Text" xml:space="preserve">
+    <value>Опытные гиды сопровождают вас в каждой поездке.</value>
+  </data>
+  <data name="Home_Pillar3Title" xml:space="preserve">
+    <value>Экономия времени</value>
+  </data>
+  <data name="Home_Pillar3Text" xml:space="preserve">
+    <value>Продуманные маршруты экономят время и силы.</value>
+  </data>
+  <data name="Home_ServicesLabel" xml:space="preserve">
+    <value>Туристические услуги</value>
+  </data>
+  <data name="Home_ServicesTitle" xml:space="preserve">
+    <value>Всё для отличного путешествия</value>
+  </data>
+  <data name="Home_AllTours" xml:space="preserve">
+    <value>Все туры</value>
+  </data>
+  <data name="Home_RoleDirector" xml:space="preserve">
+    <value>Режиссёр</value>
+  </data>
+  <data name="Home_RoleDesigner" xml:space="preserve">
+    <value>Дизайнер</value>
+  </data>
+  <data name="Home_BestLabel" xml:space="preserve">
+    <value>Мы — лучшие</value>
+  </data>
+  <data name="Home_BestTitle" xml:space="preserve">
+    <value>Узнайте, что делает нас лучшими в туризме</value>
+  </data>
+  <data name="Home_BestText" xml:space="preserve">
+    <value>Будьте в курсе и в безопасности</value>
+  </data>
+  <data name="Home_Benefit1Title" xml:space="preserve">
+    <value>Лучшая цена</value>
+  </data>
+  <data name="Home_Benefit1Text" xml:space="preserve">
+    <value>Непревзойдённые цены на незабываемые приключения.</value>
+  </data>
+  <data name="Home_Benefit2Title" xml:space="preserve">
+    <value>Глобальный охват</value>
+  </data>
+  <data name="Home_Benefit2Text" xml:space="preserve">
+    <value>Исследуйте мир с нашим глобальным покрытием.</value>
+  </data>
+  <data name="Home_Benefit3Title" xml:space="preserve">
+    <value>Быстрое бронирование</value>
+  </data>
+  <data name="Home_Benefit3Text" xml:space="preserve">
+    <value>Забронируйте поездку за несколько шагов.</value>
+  </data>
+  <data name="Home_Benefit4Title" xml:space="preserve">
+    <value>Экспертная поддержка</value>
+  </data>
+  <data name="Home_Benefit4Text" xml:space="preserve">
+    <value>Почувствуйте разницу с экспертной поддержкой.</value>
+  </data>
+  <data name="Home_VisaLabel" xml:space="preserve">
+    <value>Визовые услуги</value>
+  </data>
+  <data name="Home_VisaTitle" xml:space="preserve">
+    <value>Надёжный партнёр по визовым услугам</value>
+  </data>
 </root>

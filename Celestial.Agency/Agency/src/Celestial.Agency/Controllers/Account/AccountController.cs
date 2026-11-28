@@ -36,11 +36,14 @@ public class AccountController : BaseController
             LastName = request.LastName
         };
 
+        // تأیید شماره تلفن فعلاً غیرفعال است؛ کاربر بلافاصله پس از ثبت‌نام می‌تواند وارد شود
+        user.PhoneNumberConfirmed = true;
+
         var result = await _userManager.CreateAsync(user, request.Password);
         if (!result.Succeeded)
             return BadRequest(result.Errors);
 
-        return Ok("User registered successfully. Please verify your phone number.");
+        return Ok("User registered successfully.");
     }
 
     [HttpPost]
@@ -53,9 +56,9 @@ public class AccountController : BaseController
         if (result.Succeeded)
         {
             var user = await _userManager.FindByNameAsync(request.UserName);
-            if (user!.PhoneNumberConfirmed == false)
-                return StatusCode(403, "Your phone number is not confirmed. Please verify it first.");
-            var roles = await _userManager.GetRolesAsync(user);
+
+            // سد تأیید شماره تلفن فعلاً برداشته شده است (اندپوینت‌های تأیید سر جای خود باقی‌اند)
+            var roles = await _userManager.GetRolesAsync(user!);
             var token = await jwtTokenService.GenerateToken(user, roles, cancellationToken);
             return Ok(new { Token = token });
         }

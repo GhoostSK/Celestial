@@ -1,0 +1,83 @@
+@using Celestial.WebClient.Pages.Admin
+@using System.Globalization
+@using Celestial.WebClient.Services.Authentication
+@inject IUserSessionService UserSession
+@{
+    var isRtl = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+    var culture = CultureInfo.CurrentUICulture.Name;
+    var userName = UserSession.UserName ?? "admin";
+    var initial = string.IsNullOrWhiteSpace(userName) ? "A" : userName.Substring(0, 1).ToUpperInvariant();
+    var pendingComments = ViewData["PendingComments"] as int? ?? 0;
+    var pendingBookings = ViewData["PendingBookings"] as int? ?? 0;
+}
+<!DOCTYPE html>
+<html lang="@culture" dir="@(isRtl ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="robots" content="noindex, nofollow"/>
+    <title>@(ViewData["Title"] != null ? $"{ViewData["Title"]} | {L["Admin_PanelName"]}" : L["Admin_PanelName"].Value)</title>
+    <link rel="icon" href="~/images/tourpeak-small.svg"/>
+    <link rel="stylesheet" href="~/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="~/css/bootstrap-icons.css"/>
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true"/>
+</head>
+<body class="ad-body">
+<div class="ad-shell">
+    <aside class="ad-sidebar">
+        <a class="ad-brand" asp-page="/Admin/Index">
+            <i class="bi bi-compass"></i>
+            <span>
+                Celestial
+                <small>@L["Admin_PanelName"]</small>
+            </span>
+        </a>
+
+        <nav class="ad-nav">
+            <partial name="_AdminNav" model="@(new AdminNavModel(pendingBookings, pendingComments))"/>
+        </nav>
+    </aside>
+
+    <div class="ad-main">
+        <header class="ad-topbar">
+            <button type="button" class="ad-icon-btn ad-sidebar-toggle" aria-label="@L["Admin_Menu"]">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div>
+                <h1>@(ViewData["Title"] ?? L["Admin_Dashboard"])</h1>
+                @if (ViewData["Subtitle"] != null)
+                {
+                    <p class="ad-subtitle">@ViewData["Subtitle"]</p>
+                }
+            </div>
+
+            <div class="ad-topbar-actions">
+                <a class="ad-icon-btn" href="/@culture" target="_blank" title="@L["Admin_ViewSite"]">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+                <a class="ad-icon-btn" asp-page="/Admin/Messages" title="@L["Admin_Messages"]">
+                    <i class="bi bi-envelope"></i>
+                </a>
+                <span class="ad-avatar" title="@userName">@initial</span>
+                <form method="post" asp-page="/Account/Logout" class="d-inline">
+                    <button type="submit" class="ad-btn ad-btn-outline ad-btn-sm">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span class="d-none d-md-inline">@L["Action_Logout"]</span>
+                    </button>
+                </form>
+            </div>
+        </header>
+
+        <main class="ad-content">
+            @RenderBody()
+        </main>
+    </div>
+</div>
+
+<script src="~/js/popper.min.js"></script>
+<script src="~/js/bootstrap.min.js"></script>
+<script src="~/js/admin.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", false)
+</body>
+</html>

@@ -1,0 +1,119 @@
+@page
+@using System.Globalization
+@model Celestial.WebClient.Pages.Admin.BookingsModel
+@{
+    ViewData["Title"] = L["Admin_Bookings"];
+    ViewData["Subtitle"] = L["Admin_BookingsSubtitle"];
+
+    var statuses = Enum.GetValues<BookingStatus>();
+}
+
+<partial name="_AdminStatus" model="Model"/>
+
+<div class="ad-card mb-3">
+    <div class="ad-card-body">
+        <form method="get" class="ad-filters">
+            <div>
+                <label class="ad-label" for="status">@L["Admin_Status"]</label>
+                <select class="form-select" id="status" name="status" data-auto-submit>
+                    <option value="">@L["Admin_AllStatuses"]</option>
+                    @foreach (var status in statuses)
+                    {
+                        <option value="@status" selected="@(Model.Status == status)">@L.Enum(status)</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <label class="ad-label" for="bookingCode">@L["Admin_BookingCode"]</label>
+                <input class="form-control" id="bookingCode" name="bookingCode" value="@Model.BookingCode"/>
+            </div>
+            <div>
+                <label class="ad-label" for="phoneNumber">@L["Booking_PhoneNumber"]</label>
+                <input class="form-control" id="phoneNumber" name="phoneNumber" value="@Model.PhoneNumber"/>
+            </div>
+            <div>
+                <button type="submit" class="ad-btn"><i class="bi bi-funnel"></i> @L["Admin_Filter"]</button>
+                <a class="ad-btn ad-btn-ghost" asp-page="/Admin/Bookings">@L["Admin_Reset"]</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="ad-card">
+    <div class="ad-card-head">
+        <h2>@L["Admin_Bookings"]</h2>
+        <div class="ad-card-tools">
+            <span class="ad-cell-sub">@L["Admin_TotalRecords"]: @Model.Pagination.TotalRecords.ToString("N0", CultureInfo.CurrentUICulture)</span>
+        </div>
+    </div>
+
+    @if (Model.Items.Count == 0)
+    {
+        <div class="ad-empty"><i class="bi bi-inbox"></i>@L["Admin_NoBookings"]</div>
+    }
+    else
+    {
+        <div class="ad-table-wrap">
+            <table class="ad-table">
+                <thead>
+                <tr>
+                    <th>@L["Admin_BookingCode"]</th>
+                    <th>@L["Admin_Customer"]</th>
+                    <th>@L["Booking_PassengerCount"]</th>
+                    <th>@L["Admin_Amount"]</th>
+                    <th>@L["Admin_Status"]</th>
+                    <th>@L["Admin_Date"]</th>
+                    <th>@L["Admin_Actions"]</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var booking in Model.Items)
+                {
+                    <tr>
+                        <td class="ad-cell-title">@booking.BookingCode</td>
+                        <td>
+                            <div class="ad-cell-title">@booking.FullName</div>
+                            <div class="ad-cell-sub">@booking.PhoneNumber</div>
+                            @if (!string.IsNullOrWhiteSpace(booking.Email))
+                            {
+                                <div class="ad-cell-sub">@booking.Email</div>
+                            }
+                        </td>
+                        <td>@booking.PassengerCount</td>
+                        <td>@booking.TotalPrice.ToPriceString(booking.Currency)</td>
+                        <td>
+                            <span class="ad-badge is-@booking.BookingStatus.ToString().ToLowerInvariant()">@L.Enum(booking.BookingStatus)</span>
+                        </td>
+                        <td class="ad-cell-sub">@booking.CreatedAt.ToLocalizedDateString()</td>
+                        <td>
+                            <form method="post" asp-page-handler="UpdateStatus" class="d-flex gap-2 align-items-center">
+                                <input type="hidden" name="id" value="@booking.Id"/>
+                                <input type="hidden" name="status" value="@Model.Status"/>
+                                <input type="hidden" name="bookingCode" value="@Model.BookingCode"/>
+                                <input type="hidden" name="phoneNumber" value="@Model.PhoneNumber"/>
+                                <input type="hidden" name="pageNumber" value="@Model.Pagination.CurrentPage"/>
+                                <select class="form-select ad-btn-sm" name="bookingStatus" style="min-width:132px">
+                                    @foreach (var status in statuses)
+                                    {
+                                        <option value="@status" selected="@(booking.BookingStatus == status)">@L.Enum(status)</option>
+                                    }
+                                </select>
+                                <button type="submit" class="ad-btn ad-btn-sm" title="@L["Admin_Save"]">
+                                    <i class="bi bi-check2"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+
+        <partial name="_AdminPager" model="@(new AdminPagerModel
+                                           {
+                                               Pagination = Model.Pagination,
+                                               PageName = "/Admin/Bookings",
+                                               RouteValues = Model.FilterRouteValues
+                                           })"/>
+    }
+</div>

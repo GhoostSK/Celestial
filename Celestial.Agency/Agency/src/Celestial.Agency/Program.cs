@@ -1,3 +1,4 @@
+using Celestial.Agency.Api.Identity;
 using Celestial.Agency.Api.Identity.Context;
 using Celestial.Agency.Api.Identity.Model;
 using Celestial.Agency.Api.Identity.Services.JwtToken;
@@ -108,6 +109,9 @@ builder.Services.AddControllers()
 builder.Services.Configure<AppSettings>(builder.Configuration);
 
 var app = builder.Build();
+
+// نقش Admin و حساب مدیر اولیه در اولین اجرا ساخته می‌شوند
+await IdentitySeeder.SeedAsync(app.Services, app.Configuration);
 
 //if (app.Environment.IsDevelopment())
 //{

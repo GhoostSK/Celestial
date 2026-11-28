@@ -12,7 +12,8 @@ public class ContactUsController : BaseController
 
         if (result.HasError) return BadRequest(result.Error);
 
-        return Ok(result.ContactUsList);
+        // پاسخ هم‌شکل بقیه‌ی اندپوینت‌ها برگردانده می‌شود (آبجکت، نه آرایه‌ی خام)
+        return Ok(result);
     }
 
     [HttpDelete]

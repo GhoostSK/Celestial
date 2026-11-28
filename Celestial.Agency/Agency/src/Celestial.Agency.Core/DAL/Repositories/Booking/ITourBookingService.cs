@@ -15,4 +15,7 @@ public interface ITourBookingService : IRepositoryEF<TourBooking>, IScopeLifetim
     public Task<int> GetReservedSeatCount(long tourId, CancellationToken cancellationToken);
 
     public Task<string> GenerateUniqueBookingCodeAsync(CancellationToken cancellationToken);
+
+    /// <summary>آمار تجمیعی رزروها برای داشبورد مدیریت (شمارش‌ها، درآمد و روند ماهانه).</summary>
+    public Task<TourBookingSummary> GetBookingSummary(int monthsBack, CancellationToken cancellationToken);
 }

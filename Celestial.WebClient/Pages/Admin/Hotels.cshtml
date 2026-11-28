@@ -1,0 +1,70 @@
+@page
+@using System.Globalization
+@model Celestial.WebClient.Pages.Admin.HotelsModel
+@{
+    ViewData["Title"] = L["Admin_Hotels"];
+    ViewData["Subtitle"] = L["Admin_HotelsSubtitle"];
+}
+
+<partial name="_AdminStatus" model="Model"/>
+
+<div class="ad-card">
+    <div class="ad-card-head">
+        <h2>@L["Admin_Hotels"]</h2>
+        <div class="ad-card-tools">
+            <form method="get" class="d-flex gap-2">
+                <input class="form-control" name="title" value="@Model.Title" placeholder="@L["Admin_SearchByTitle"]"/>
+                <button type="submit" class="ad-btn ad-btn-sm"><i class="bi bi-search"></i></button>
+            </form>
+            <span class="ad-cell-sub">@L["Admin_TotalRecords"]: @Model.Pagination.TotalRecords.ToString("N0", CultureInfo.CurrentUICulture)</span>
+        </div>
+    </div>
+
+    @if (Model.Items.Count == 0)
+    {
+        <div class="ad-empty"><i class="bi bi-building"></i>@L["Admin_NoHotels"]</div>
+    }
+    else
+    {
+        <div class="ad-table-wrap">
+            <table class="ad-table">
+                <thead>
+                <tr>
+                    <th>@L["Admin_Name"]</th>
+                    <th>@L["Hotel_Country"]</th>
+                    <th>@L["Hotel_Score"]</th>
+                    <th>@L["Hotel_Reception"]</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var hotel in Model.Items)
+                {
+                    <tr>
+                        <td class="ad-cell-title">@hotel.Name</td>
+                        <td class="ad-cell-sub">@(string.IsNullOrWhiteSpace(hotel.HotelCountry) ? "—" : hotel.HotelCountry)</td>
+                        <td>@hotel.HotelScore @L.Plural(hotel.HotelScore, "Common_Star", "Common_Stars")</td>
+                        <td class="ad-cell-sub">@(string.IsNullOrWhiteSpace(hotel.HotelReception) ? "—" : hotel.HotelReception)</td>
+                        <td>
+                            @if (!string.IsNullOrWhiteSpace(hotel.Slug))
+                            {
+                                <a class="ad-btn ad-btn-outline ad-btn-sm" target="_blank"
+                                   asp-page="/Hotel/HotelDetails" asp-route-slug="@hotel.Slug" title="@L["Admin_ViewOnSite"]">
+                                    <i class="bi bi-box-arrow-up-right"></i>
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+
+        <partial name="_AdminPager" model="@(new AdminPagerModel
+                                           {
+                                               Pagination = Model.Pagination,
+                                               PageName = "/Admin/Hotels",
+                                               RouteValues = Model.FilterRouteValues
+                                           })"/>
+    }
+</div>

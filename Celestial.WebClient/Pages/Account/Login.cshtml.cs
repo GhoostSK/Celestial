@@ -21,8 +21,6 @@ public class LoginModel(
 
     public string? ErrorMessage { get; private set; }
 
-    /// <summary>وقتی شماره تلفن تأیید نشده باشد، کاربر باید به صفحه‌ی تأیید هدایت شود.</summary>
-    public bool RequiresPhoneConfirmation { get; private set; }
 
     public IActionResult OnGet()
     {
@@ -45,8 +43,6 @@ public class LoginModel(
 
         if (result.HasError)
         {
-            // API برای شماره‌ی تأییدنشده کد 403 برمی‌گرداند
-            RequiresPhoneConfirmation = result.StatusCode == StatusCodes.Status403Forbidden;
             ErrorMessage = string.IsNullOrWhiteSpace(result.ErrorMessage)
                 ? localizer["Account_LoginFailed"]
                 : result.ErrorMessage;

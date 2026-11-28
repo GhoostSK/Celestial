@@ -11,3 +11,12 @@ public sealed class ConfirmCommentCommandReq : IRequest<ConfirmCommentCommandRes
 public sealed class ConfirmCommentCommandRes : ServiceResContextBase
 {
 }
+/// <summary>رد کردن نظر در پنل مدیریت (حذف نرم).</summary>
+public sealed class RemoveCommentCommandReq : IRequest<RemoveCommentCommandRes>
+{
+    public long Id { get; set; }
+}
+
+public sealed class RemoveCommentCommandRes : ServiceResContextBase
+{
+}

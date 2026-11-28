@@ -1,0 +1,73 @@
+@page
+@using System.Globalization
+@model Celestial.WebClient.Pages.Admin.ToursModel
+@{
+    ViewData["Title"] = L["Admin_Tours"];
+    ViewData["Subtitle"] = L["Admin_ToursSubtitle"];
+}
+
+<partial name="_AdminStatus" model="Model"/>
+
+<div class="ad-card">
+    <div class="ad-card-head">
+        <h2>@L["Admin_Tours"]</h2>
+        <div class="ad-card-tools">
+            <form method="get" class="d-flex gap-2">
+                <input class="form-control" name="title" value="@Model.Title" placeholder="@L["Admin_SearchByTitle"]"/>
+                <button type="submit" class="ad-btn ad-btn-sm"><i class="bi bi-search"></i></button>
+            </form>
+            <span class="ad-cell-sub">@L["Admin_TotalRecords"]: @Model.Pagination.TotalRecords.ToString("N0", CultureInfo.CurrentUICulture)</span>
+        </div>
+    </div>
+
+    @if (Model.Items.Count == 0)
+    {
+        <div class="ad-empty"><i class="bi bi-suitcase2"></i>@L["Admin_NoTours"]</div>
+    }
+    else
+    {
+        <div class="ad-table-wrap">
+            <table class="ad-table">
+                <thead>
+                <tr>
+                    <th>@L["Admin_Name"]</th>
+                    <th>@L["Admin_Destination"]</th>
+                    <th>@L["Tour_Duration"]</th>
+                    <th>@L["Tour_StartDate"]</th>
+                    <th>@L["Tour_RemainingCapacity"]</th>
+                    <th>@L["Admin_Price"]</th>
+                    <th>@L["Admin_Status"]</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var tour in Model.Items)
+                {
+                    <tr>
+                        <td class="ad-cell-title">@tour.Name</td>
+                        <td class="ad-cell-sub">@(tour.Country.Count == 0 ? "—" : string.Join(", ", tour.Country))</td>
+                        <td class="ad-cell-sub">@tour.TotalDay @L.Plural(tour.TotalDay, "Common_Day", "Common_Days")</td>
+                        <td class="ad-cell-sub">@tour.StartDate.ToLocalizedDateString()</td>
+                        <td>@tour.RemainingCapacity</td>
+                        <td>@tour.BasePrice.ToPriceString()</td>
+                        <td><span class="ad-badge is-info">@L.Enum(tour.TourStatus)</span></td>
+                        <td>
+                            <a class="ad-btn ad-btn-outline ad-btn-sm" target="_blank"
+                               asp-page="/Tour/TourDetails" asp-route-slug="@tour.Slug" title="@L["Admin_ViewOnSite"]">
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+
+        <partial name="_AdminPager" model="@(new AdminPagerModel
+                                           {
+                                               Pagination = Model.Pagination,
+                                               PageName = "/Admin/Tours",
+                                               RouteValues = Model.FilterRouteValues
+                                           })"/>
+    }
+</div>

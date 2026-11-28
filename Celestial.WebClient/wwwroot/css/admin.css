@@ -1,0 +1,594 @@
+/*
+ * پنل مدیریت Celestial.
+ * این فایل مستقل از قالب سایت (main.css) است و فقط روی bootstrap سوار می‌شود،
+ * تا استایل‌های سنگین قالب عمومی وارد پنل نشوند.
+ * همه‌ی فاصله‌ها با خصوصیت‌های منطقی (inline-start/end) نوشته شده‌اند
+ * تا پنل در هر دو جهت RTL و LTR درست بماند.
+ */
+
+:root {
+    --ad-bg: #f1f5fb;
+    --ad-surface: #ffffff;
+    --ad-border: #e6ecf5;
+    --ad-text: #0f172a;
+    --ad-muted: #64748b;
+    --ad-primary: #2563eb;
+    --ad-primary-soft: #e8efff;
+    --ad-success: #16a34a;
+    --ad-success-soft: #e6f6ec;
+    --ad-warning: #d97706;
+    --ad-warning-soft: #fdf1e0;
+    --ad-danger: #dc2626;
+    --ad-danger-soft: #fdeaea;
+    --ad-info: #0ea5e9;
+    --ad-info-soft: #e4f4fd;
+    --ad-radius: 16px;
+    --ad-radius-sm: 10px;
+    --ad-shadow: 0 2px 14px rgba(15, 23, 42, .06);
+    --ad-sidebar-width: 268px;
+}
+
+/* ---------------------------------- base --------------------------------- */
+
+body.ad-body {
+    margin: 0;
+    background: var(--ad-bg);
+    color: var(--ad-text);
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+html[dir="rtl"] body.ad-body {
+    font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+}
+
+.ad-body a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.ad-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* -------------------------------- sidebar -------------------------------- */
+
+.ad-sidebar {
+    width: var(--ad-sidebar-width);
+    flex: 0 0 var(--ad-sidebar-width);
+    background: var(--ad-surface);
+    border-inline-end: 1px solid var(--ad-border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.ad-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 22px 22px 16px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.ad-brand i {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--ad-primary);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.ad-brand small {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ad-muted);
+    line-height: 1;
+}
+
+.ad-nav {
+    padding: 6px 12px 24px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.ad-nav-title {
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ad-muted);
+    padding: 16px 10px 6px;
+}
+
+.ad-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--ad-radius-sm);
+    color: var(--ad-muted);
+    font-weight: 500;
+    margin-bottom: 2px;
+    transition: background .15s ease, color .15s ease;
+}
+
+.ad-nav-link i {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.ad-nav-link:hover {
+    background: var(--ad-bg);
+    color: var(--ad-text);
+}
+
+.ad-nav-link.active {
+    background: var(--ad-primary-soft);
+    color: var(--ad-primary);
+    font-weight: 600;
+}
+
+.ad-nav-link .ad-nav-badge {
+    margin-inline-start: auto;
+    background: var(--ad-danger);
+    color: #fff;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0 7px;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* --------------------------------- main ---------------------------------- */
+
+.ad-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.ad-topbar {
+    background: var(--ad-surface);
+    border-bottom: 1px solid var(--ad-border);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.ad-topbar h1 {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.ad-topbar .ad-subtitle {
+    font-size: 12px;
+    color: var(--ad-muted);
+    margin: 0;
+}
+
+.ad-topbar-actions {
+    margin-inline-start: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ad-icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    border: 1px solid var(--ad-border);
+    background: var(--ad-surface);
+    color: var(--ad-muted);
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+}
+
+.ad-icon-btn:hover {
+    color: var(--ad-primary);
+    border-color: var(--ad-primary);
+}
+
+.ad-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--ad-primary);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.ad-content {
+    padding: 24px;
+    flex: 1;
+}
+
+/* --------------------------------- cards --------------------------------- */
+
+.ad-card {
+    background: var(--ad-surface);
+    border: 1px solid var(--ad-border);
+    border-radius: var(--ad-radius);
+    box-shadow: var(--ad-shadow);
+}
+
+.ad-card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--ad-border);
+}
+
+.ad-card-head h2 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.ad-card-head .ad-card-tools {
+    margin-inline-start: auto;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.ad-card-body {
+    padding: 20px;
+}
+
+/* stat cards */
+
+.ad-stat {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+    height: 100%;
+}
+
+.ad-stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    flex: 0 0 46px;
+    background: var(--ad-primary-soft);
+    color: var(--ad-primary);
+}
+
+.ad-stat-icon.is-success { background: var(--ad-success-soft); color: var(--ad-success); }
+.ad-stat-icon.is-warning { background: var(--ad-warning-soft); color: var(--ad-warning); }
+.ad-stat-icon.is-danger  { background: var(--ad-danger-soft);  color: var(--ad-danger); }
+.ad-stat-icon.is-info    { background: var(--ad-info-soft);    color: var(--ad-info); }
+
+.ad-stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ad-stat-label {
+    font-size: 12px;
+    color: var(--ad-muted);
+}
+
+/* --------------------------------- badges -------------------------------- */
+
+.ad-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 999px;
+    padding: 3px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ad-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.ad-badge.is-pending   { background: var(--ad-warning-soft); color: var(--ad-warning); }
+.ad-badge.is-confirmed { background: var(--ad-success-soft); color: var(--ad-success); }
+.ad-badge.is-cancelled { background: var(--ad-bg);           color: var(--ad-muted); }
+.ad-badge.is-rejected  { background: var(--ad-danger-soft);  color: var(--ad-danger); }
+.ad-badge.is-info      { background: var(--ad-info-soft);    color: var(--ad-info); }
+
+/* --------------------------------- tables -------------------------------- */
+
+.ad-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 0;
+}
+
+.ad-table th {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ad-muted);
+    text-align: start;
+    padding: 12px 20px;
+    background: var(--ad-bg);
+    border-bottom: 1px solid var(--ad-border);
+    white-space: nowrap;
+}
+
+.ad-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--ad-border);
+    vertical-align: middle;
+}
+
+.ad-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ad-table tbody tr:hover {
+    background: #fafcff;
+}
+
+.ad-table .ad-cell-title {
+    font-weight: 600;
+}
+
+.ad-table .ad-cell-sub {
+    font-size: 12px;
+    color: var(--ad-muted);
+}
+
+.ad-table-wrap {
+    overflow-x: auto;
+}
+
+/* --------------------------------- forms --------------------------------- */
+
+.ad-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ad-muted);
+    margin-bottom: 6px;
+    display: block;
+}
+
+.ad-input,
+.ad-body .form-control,
+.ad-body .form-select {
+    border: 1px solid var(--ad-border);
+    border-radius: var(--ad-radius-sm);
+    padding: 9px 12px;
+    font-size: 14px;
+    background: var(--ad-surface);
+    color: var(--ad-text);
+    width: 100%;
+}
+
+.ad-input:focus,
+.ad-body .form-control:focus,
+.ad-body .form-select:focus {
+    outline: none;
+    border-color: var(--ad-primary);
+    box-shadow: 0 0 0 3px var(--ad-primary-soft);
+}
+
+.ad-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid transparent;
+    border-radius: var(--ad-radius-sm);
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--ad-primary);
+    color: #fff;
+    transition: filter .15s ease;
+}
+
+.ad-btn:hover { filter: brightness(.94); color: #fff; }
+
+.ad-btn-outline {
+    background: var(--ad-surface);
+    border-color: var(--ad-border);
+    color: var(--ad-text);
+}
+
+.ad-btn-outline:hover { color: var(--ad-primary); border-color: var(--ad-primary); filter: none; }
+
+.ad-btn-ghost {
+    background: transparent;
+    color: var(--ad-muted);
+    padding: 6px 10px;
+}
+
+.ad-btn-ghost:hover { background: var(--ad-bg); color: var(--ad-text); filter: none; }
+
+.ad-btn-success { background: var(--ad-success); }
+.ad-btn-danger  { background: var(--ad-danger); }
+
+.ad-btn-sm { padding: 6px 12px; font-size: 12px; }
+
+/* --------------------------------- charts -------------------------------- */
+
+.ad-chart {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+/* نمودارها به‌صورت SVG در سمت سرور ساخته می‌شوند و همیشه چپ‌به‌راست می‌مانند
+   چون محور زمان در هر دو جهت از قدیم به جدید خوانده می‌شود */
+.ad-chart-wrap {
+    direction: ltr;
+}
+
+.ad-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--ad-muted);
+}
+
+.ad-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ad-legend i {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+/* -------------------------------- misc ----------------------------------- */
+
+.ad-empty {
+    text-align: center;
+    padding: 46px 20px;
+    color: var(--ad-muted);
+}
+
+.ad-empty i {
+    font-size: 38px;
+    display: block;
+    margin-bottom: 10px;
+    opacity: .5;
+}
+
+.ad-pagination {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    flex-wrap: wrap;
+}
+
+.ad-pagination a,
+.ad-pagination span {
+    min-width: 34px;
+    height: 34px;
+    border-radius: var(--ad-radius-sm);
+    border: 1px solid var(--ad-border);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    padding: 0 8px;
+    color: var(--ad-muted);
+    background: var(--ad-surface);
+}
+
+.ad-pagination a:hover { border-color: var(--ad-primary); color: var(--ad-primary); }
+
+.ad-pagination .is-current {
+    background: var(--ad-primary);
+    border-color: var(--ad-primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+.ad-pagination .is-disabled { opacity: .45; }
+
+.ad-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.ad-filters > div { min-width: 170px; }
+
+.ad-toggle {
+    display: inline-flex;
+    background: var(--ad-bg);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+}
+
+.ad-toggle a {
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ad-muted);
+}
+
+.ad-toggle a.active {
+    background: var(--ad-surface);
+    color: var(--ad-primary);
+    box-shadow: var(--ad-shadow);
+}
+
+.ad-sidebar-toggle { display: none; }
+
+/* ------------------------------- responsive ------------------------------ */
+
+@media (max-width: 991.98px) {
+    .ad-sidebar {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        z-index: 1045;
+        transform: translateX(-100%);
+        transition: transform .2s ease;
+        box-shadow: 0 0 40px rgba(15, 23, 42, .18);
+    }
+
+    html[dir="rtl"] .ad-sidebar { transform: translateX(100%); }
+
+    .ad-shell.is-sidebar-open .ad-sidebar { transform: translateX(0); }
+
+    .ad-shell.is-sidebar-open::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, .35);
+        z-index: 1040;
+    }
+
+    .ad-sidebar-toggle { display: grid; }
+
+    .ad-content { padding: 16px; }
+
+    .ad-topbar { padding: 12px 16px; }
+}
+
+/* نمودار دایره‌ای اندازه‌ی ذاتی خود را نگه می‌دارد و مثل نمودارهای خطی کش نمی‌آید */
+.ad-chart-donut {
+    width: 190px;
+    height: 190px;
+    flex: 0 0 auto;
+}

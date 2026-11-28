@@ -690,4 +690,622 @@
   <data name="Tour_PlanDayCount" xml:space="preserve">
     <value>{0} days</value>
   </data>
+  <data name="Admin_Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Admin_Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Admin_Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Admin_AddFaq" xml:space="preserve">
+    <value>New question</value>
+  </data>
+  <data name="Admin_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Admin_AllStatuses" xml:space="preserve">
+    <value>All statuses</value>
+  </data>
+  <data name="Admin_Amount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="Admin_Author" xml:space="preserve">
+    <value>Author</value>
+  </data>
+  <data name="Admin_Blogs" xml:space="preserve">
+    <value>Articles</value>
+  </data>
+  <data name="Admin_BlogsSubtitle" xml:space="preserve">
+    <value>Published articles and their authors</value>
+  </data>
+  <data name="Admin_BookingCode" xml:space="preserve">
+    <value>Booking code</value>
+  </data>
+  <data name="Admin_BookingCount" xml:space="preserve">
+    <value>Bookings</value>
+  </data>
+  <data name="Admin_BookingStatusShare" xml:space="preserve">
+    <value>Bookings by status</value>
+  </data>
+  <data name="Admin_BookingStatusUpdated" xml:space="preserve">
+    <value>Booking status updated.</value>
+  </data>
+  <data name="Admin_BookingTrend" xml:space="preserve">
+    <value>Booking trend</value>
+  </data>
+  <data name="Admin_Bookings" xml:space="preserve">
+    <value>Bookings</value>
+  </data>
+  <data name="Admin_BookingsSubtitle" xml:space="preserve">
+    <value>Review bookings and change their status</value>
+  </data>
+  <data name="Admin_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Admin_Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Admin_CommentConfirmed" xml:space="preserve">
+    <value>Comment approved.</value>
+  </data>
+  <data name="Admin_CommentRemoved" xml:space="preserve">
+    <value>Comment removed.</value>
+  </data>
+  <data name="Admin_Comments" xml:space="preserve">
+    <value>Comments</value>
+  </data>
+  <data name="Admin_CommentsSubtitle" xml:space="preserve">
+    <value>Approve or reject visitor comments</value>
+  </data>
+  <data name="Admin_Confirm" xml:space="preserve">
+    <value>Approve</value>
+  </data>
+  <data name="Admin_ConfirmDelete" xml:space="preserve">
+    <value>This item will be deleted. Continue?</value>
+  </data>
+  <data name="Admin_ConfirmUnsubscribe" xml:space="preserve">
+    <value>This subscriber will be unsubscribed. Continue?</value>
+  </data>
+  <data name="Admin_Confirmed" xml:space="preserve">
+    <value>Approved</value>
+  </data>
+  <data name="Admin_ConfirmedRevenue" xml:space="preserve">
+    <value>Confirmed revenue</value>
+  </data>
+  <data name="Admin_ContentOverview" xml:space="preserve">
+    <value>Content overview</value>
+  </data>
+  <data name="Admin_Customer" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="Admin_Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Admin_DashboardSubtitle" xml:space="preserve">
+    <value>A quick overview of your agency</value>
+  </data>
+  <data name="Admin_Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Admin_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Admin_Destination" xml:space="preserve">
+    <value>Destination</value>
+  </data>
+  <data name="Admin_DisplayOrder" xml:space="preserve">
+    <value>Display order</value>
+  </data>
+  <data name="Admin_Draft" xml:space="preserve">
+    <value>Draft</value>
+  </data>
+  <data name="Admin_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Admin_EditFaq" xml:space="preserve">
+    <value>Edit question</value>
+  </data>
+  <data name="Admin_FaqContentRequired" xml:space="preserve">
+    <value>Fill in the question and answer for at least one language.</value>
+  </data>
+  <data name="Admin_FaqLanguageHint" xml:space="preserve">
+    <value>Languages left empty are not saved. The list below shows the current language only.</value>
+  </data>
+  <data name="Admin_FaqRemoved" xml:space="preserve">
+    <value>Question removed.</value>
+  </data>
+  <data name="Admin_FaqSaved" xml:space="preserve">
+    <value>Question saved.</value>
+  </data>
+  <data name="Admin_Faqs" xml:space="preserve">
+    <value>FAQ</value>
+  </data>
+  <data name="Admin_FaqsSubtitle" xml:space="preserve">
+    <value>Manage questions in all four languages</value>
+  </data>
+  <data name="Admin_Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Admin_Hotels" xml:space="preserve">
+    <value>Hotels</value>
+  </data>
+  <data name="Admin_HotelsSubtitle" xml:space="preserve">
+    <value>Hotels offered on the site</value>
+  </data>
+  <data name="Admin_Inactive" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="Admin_IsReply" xml:space="preserve">
+    <value>Reply to another comment</value>
+  </data>
+  <data name="Admin_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Admin_Likes" xml:space="preserve">
+    <value>Likes</value>
+  </data>
+  <data name="Admin_LoadFailed" xml:space="preserve">
+    <value>Could not load the data.</value>
+  </data>
+  <data name="Admin_Menu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="Admin_MessageRemoved" xml:space="preserve">
+    <value>Message removed.</value>
+  </data>
+  <data name="Admin_Messages" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="Admin_MessagesSubtitle" xml:space="preserve">
+    <value>Messages sent through the contact form</value>
+  </data>
+  <data name="Admin_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Admin_NavCatalog" xml:space="preserve">
+    <value>Catalog</value>
+  </data>
+  <data name="Admin_NavCommunication" xml:space="preserve">
+    <value>Communication</value>
+  </data>
+  <data name="Admin_NavContent" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="Admin_NavOverview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="Admin_Newsletter" xml:space="preserve">
+    <value>Newsletter</value>
+  </data>
+  <data name="Admin_NewsletterSubtitle" xml:space="preserve">
+    <value>People subscribed to the newsletter</value>
+  </data>
+  <data name="Admin_NoBlogs" xml:space="preserve">
+    <value>No articles yet.</value>
+  </data>
+  <data name="Admin_NoBookings" xml:space="preserve">
+    <value>No bookings yet.</value>
+  </data>
+  <data name="Admin_NoChartData" xml:space="preserve">
+    <value>Not enough data to draw a chart.</value>
+  </data>
+  <data name="Admin_NoComments" xml:space="preserve">
+    <value>No comments yet.</value>
+  </data>
+  <data name="Admin_NoFaqs" xml:space="preserve">
+    <value>No questions yet.</value>
+  </data>
+  <data name="Admin_NoHotels" xml:space="preserve">
+    <value>No hotels yet.</value>
+  </data>
+  <data name="Admin_NoMessages" xml:space="preserve">
+    <value>No messages yet.</value>
+  </data>
+  <data name="Admin_NoSubscribers" xml:space="preserve">
+    <value>No subscribers yet.</value>
+  </data>
+  <data name="Admin_NoTours" xml:space="preserve">
+    <value>No tours yet.</value>
+  </data>
+  <data name="Admin_NoUsers" xml:space="preserve">
+    <value>No users found.</value>
+  </data>
+  <data name="Admin_NoVisas" xml:space="preserve">
+    <value>No visas yet.</value>
+  </data>
+  <data name="Admin_OnlyActive" xml:space="preserve">
+    <value>Active only</value>
+  </data>
+  <data name="Admin_Pagination" xml:space="preserve">
+    <value>Pagination</value>
+  </data>
+  <data name="Admin_PanelName" xml:space="preserve">
+    <value>Admin panel</value>
+  </data>
+  <data name="Admin_Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Admin_Price" xml:space="preserve">
+    <value>Price</value>
+  </data>
+  <data name="Admin_Published" xml:space="preserve">
+    <value>Published</value>
+  </data>
+  <data name="Admin_RecentBookings" xml:space="preserve">
+    <value>Recent bookings</value>
+  </data>
+  <data name="Admin_RecentMessages" xml:space="preserve">
+    <value>Recent messages</value>
+  </data>
+  <data name="Admin_Reject" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="Admin_Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Admin_RevenueTrend" xml:space="preserve">
+    <value>Revenue trend</value>
+  </data>
+  <data name="Admin_RoleUser" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Admin_Roles" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="Admin_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Admin_SaveChanges" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="Admin_SearchByTitle" xml:space="preserve">
+    <value>Search by title</value>
+  </data>
+  <data name="Admin_SearchUser" xml:space="preserve">
+    <value>Name, username or phone</value>
+  </data>
+  <data name="Admin_Section" xml:space="preserve">
+    <value>Section</value>
+  </data>
+  <data name="Admin_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Admin_SubscriberRemoved" xml:space="preserve">
+    <value>Subscriber unsubscribed.</value>
+  </data>
+  <data name="Admin_Subscribers" xml:space="preserve">
+    <value>Subscribers</value>
+  </data>
+  <data name="Admin_Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Admin_TotalBookings" xml:space="preserve">
+    <value>Total bookings</value>
+  </data>
+  <data name="Admin_TotalPassengers" xml:space="preserve">
+    <value>Passengers</value>
+  </data>
+  <data name="Admin_TotalRecords" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Admin_Tours" xml:space="preserve">
+    <value>Tours</value>
+  </data>
+  <data name="Admin_ToursSubtitle" xml:space="preserve">
+    <value>Tours offered on the site</value>
+  </data>
+  <data name="Admin_Travelers" xml:space="preserve">
+    <value>Travelers</value>
+  </data>
+  <data name="Admin_TravelersSubtitle" xml:space="preserve">
+    <value>Registered users and their roles</value>
+  </data>
+  <data name="Admin_UnknownUser" xml:space="preserve">
+    <value>Unknown user</value>
+  </data>
+  <data name="Admin_Unsubscribe" xml:space="preserve">
+    <value>Unsubscribe</value>
+  </data>
+  <data name="Admin_Unsubscribed" xml:space="preserve">
+    <value>Unsubscribed</value>
+  </data>
+  <data name="Admin_User" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Admin_ViewAll" xml:space="preserve">
+    <value>View all</value>
+  </data>
+  <data name="Admin_ViewOnSite" xml:space="preserve">
+    <value>View on site</value>
+  </data>
+  <data name="Admin_ViewSite" xml:space="preserve">
+    <value>Open the site</value>
+  </data>
+  <data name="Admin_Visas" xml:space="preserve">
+    <value>Visas</value>
+  </data>
+  <data name="Admin_VisasSubtitle" xml:space="preserve">
+    <value>Visa services offered on the site</value>
+  </data>
+  <data name="Faq_Answer" xml:space="preserve">
+    <value>Answer</value>
+  </data>
+  <data name="Faq_Question" xml:space="preserve">
+    <value>Question</value>
+  </data>
+  <data name="CommentKeyGroupType_Blog" xml:space="preserve">
+    <value>Article</value>
+  </data>
+  <data name="CommentKeyGroupType_Hotel" xml:space="preserve">
+    <value>Hotel</value>
+  </data>
+  <data name="CommentKeyGroupType_Tour" xml:space="preserve">
+    <value>Tour</value>
+  </data>
+  <data name="Admin_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Admin_Message" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="Promo_Headline" xml:space="preserve">
+    <value>Seasonal travel sale: up to 30%* off daily travel deals!</value>
+  </data>
+  <data name="Promo_Cta" xml:space="preserve">
+    <value>Browse tours</value>
+  </data>
+  <data name="Footer_CallUs" xml:space="preserve">
+    <value>Call us</value>
+  </data>
+  <data name="Footer_EmailUs" xml:space="preserve">
+    <value>Email us</value>
+  </data>
+  <data name="Footer_Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Footer_InstagramFeed" xml:space="preserve">
+    <value>Instagram feed</value>
+  </data>
+  <data name="Footer_AboutTitle" xml:space="preserve">
+    <value>Who we are</value>
+  </data>
+  <data name="Footer_AboutText" xml:space="preserve">
+    <value>Your complete travel companion, from planning and booking to exploring and enjoying every moment.</value>
+  </data>
+  <data name="Footer_PaymentMethods" xml:space="preserve">
+    <value>We accept</value>
+  </data>
+  <data name="Footer_Copyright" xml:space="preserve">
+    <value>© Celestial Travel Agency. All rights reserved.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>About us</value>
+  </data>
+  <data name="About_YearsExperience" xml:space="preserve">
+    <value>years of experience</value>
+  </data>
+  <data name="About_SinceHeading" xml:space="preserve">
+    <value>Travelling together since 2006</value>
+  </data>
+  <data name="About_MissionText1" xml:space="preserve">
+    <value>Our mission is to bring travel lovers together on one organised adventure platform and connect them with expert operators who design unforgettable multi-day experiences.</value>
+  </data>
+  <data name="About_MissionText2" xml:space="preserve">
+    <value>Our dedicated team of specialists builds a personal itinerary around your preferences and makes sure every moment of your trip is memorable.</value>
+  </data>
+  <data name="About_GlobalBranches" xml:space="preserve">
+    <value>Global branches</value>
+  </data>
+  <data name="About_DestinationsCovered" xml:space="preserve">
+    <value>Destinations covered</value>
+  </data>
+  <data name="About_HappyClients" xml:space="preserve">
+    <value>Happy clients</value>
+  </data>
+  <data name="About_JoinText" xml:space="preserve">
+    <value>Join us today and start showcasing your tours, activities and attraction tickets.</value>
+  </data>
+  <data name="About_JoinCta" xml:space="preserve">
+    <value>Join us</value>
+  </data>
+  <data name="About_WhyUsLabel" xml:space="preserve">
+    <value>Why us?</value>
+  </data>
+  <data name="About_WhyUsTitle" xml:space="preserve">
+    <value>Your trusted travel partner</value>
+  </data>
+  <data name="About_WhyUsText" xml:space="preserve">
+    <value>Leading small-group adventures for over 20 years. See how we are redefining the future of travel.</value>
+  </data>
+  <data name="About_Feature1Title" xml:space="preserve">
+    <value>24/7 support</value>
+  </data>
+  <data name="About_Feature2Title" xml:space="preserve">
+    <value>Reliable service</value>
+  </data>
+  <data name="About_Feature3Title" xml:space="preserve">
+    <value>Easy booking</value>
+  </data>
+  <data name="About_Feature4Title" xml:space="preserve">
+    <value>Well-planned itineraries</value>
+  </data>
+  <data name="About_Feature5Title" xml:space="preserve">
+    <value>Destination experts</value>
+  </data>
+  <data name="About_Feature6Title" xml:space="preserve">
+    <value>Exclusive offers</value>
+  </data>
+  <data name="About_FeatureText" xml:space="preserve">
+    <value>Travel plans shaped around your preferences and needs.</value>
+  </data>
+  <data name="About_TestimonialsLabel" xml:space="preserve">
+    <value>Testimonials</value>
+  </data>
+  <data name="About_TestimonialsTitle" xml:space="preserve">
+    <value>What our travellers say</value>
+  </data>
+  <data name="About_TestimonialText" xml:space="preserve">
+    <value>Thanks to this agency our holiday was stress-free and unforgettable. Booking was seamless and the hotel recommendations were excellent. We will definitely book our next trip with them.</value>
+  </data>
+  <data name="About_TestimonialAuthor" xml:space="preserve">
+    <value>Pouria Mirzaei</value>
+  </data>
+  <data name="About_TestimonialRole" xml:space="preserve">
+    <value>Photographer</value>
+  </data>
+  <data name="About_StatDestinations" xml:space="preserve">
+    <value>Top destinations</value>
+  </data>
+  <data name="About_StatTravelers" xml:space="preserve">
+    <value>Happy travellers</value>
+  </data>
+  <data name="About_StatReviews" xml:space="preserve">
+    <value>Positive reviews</value>
+  </data>
+  <data name="About_StatTours" xml:space="preserve">
+    <value>Completed tours</value>
+  </data>
+  <data name="About_TeamLabel" xml:space="preserve">
+    <value>Tour guides</value>
+  </data>
+  <data name="About_TeamTitle" xml:space="preserve">
+    <value>Meet our expert team</value>
+  </data>
+  <data name="About_RolePlanner" xml:space="preserve">
+    <value>Tour planner</value>
+  </data>
+  <data name="About_RoleGuide" xml:space="preserve">
+    <value>Tour guide</value>
+  </data>
+  <data name="About_RoleFinance" xml:space="preserve">
+    <value>Finance officer</value>
+  </data>
+  <data name="About_Member1" xml:space="preserve">
+    <value>Ilia Mirzaei</value>
+  </data>
+  <data name="About_Member2" xml:space="preserve">
+    <value>Nastaran Soltani</value>
+  </data>
+  <data name="About_Member3" xml:space="preserve">
+    <value>Arsalan Rezaei</value>
+  </data>
+  <data name="About_BlogLabel" xml:space="preserve">
+    <value>Our articles</value>
+  </data>
+  <data name="About_BlogTitle" xml:space="preserve">
+    <value>Latest news and travel insights</value>
+  </data>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="Home_HeroLabel" xml:space="preserve">
+    <value>Adventure awaits</value>
+  </data>
+  <data name="Home_HeroTitle" xml:space="preserve">
+    <value>Explore the world one adventure at a time</value>
+  </data>
+  <data name="Home_HeroText" xml:space="preserve">
+    <value>Save up to 40% on the best attractions, tours and activities with us.</value>
+  </data>
+  <data name="Home_HeroCta" xml:space="preserve">
+    <value>Browse tours</value>
+  </data>
+  <data name="Home_ExperienceLabel" xml:space="preserve">
+    <value>Experience with us</value>
+  </data>
+  <data name="Home_ExperienceTitle" xml:space="preserve">
+    <value>Unforgettable experiences beyond the ordinary tour</value>
+  </data>
+  <data name="Home_Activity1" xml:space="preserve">
+    <value>Bungee jumping</value>
+  </data>
+  <data name="Home_Activity2" xml:space="preserve">
+    <value>Boating</value>
+  </data>
+  <data name="Home_Activity3" xml:space="preserve">
+    <value>Paragliding</value>
+  </data>
+  <data name="Home_Activity4" xml:space="preserve">
+    <value>Mountaineering</value>
+  </data>
+  <data name="Home_ActivityText" xml:space="preserve">
+    <value>A thrilling experience planned and run by our expert guides.</value>
+  </data>
+  <data name="Home_AboutTitle" xml:space="preserve">
+    <value>Our goal is to deliver the best travel solutions</value>
+  </data>
+  <data name="Home_Pillar1Title" xml:space="preserve">
+    <value>Safety first</value>
+  </data>
+  <data name="Home_Pillar1Text" xml:space="preserve">
+    <value>Safety comes first on every adventure we run.</value>
+  </data>
+  <data name="Home_Pillar2Title" xml:space="preserve">
+    <value>Trusted guides</value>
+  </data>
+  <data name="Home_Pillar2Text" xml:space="preserve">
+    <value>Experienced guides who lead the way on every trip.</value>
+  </data>
+  <data name="Home_Pillar3Title" xml:space="preserve">
+    <value>Time saving</value>
+  </data>
+  <data name="Home_Pillar3Text" xml:space="preserve">
+    <value>Well-planned itineraries that save you time and hassle.</value>
+  </data>
+  <data name="Home_ServicesLabel" xml:space="preserve">
+    <value>Tour services</value>
+  </data>
+  <data name="Home_ServicesTitle" xml:space="preserve">
+    <value>Everything you need for a great trip</value>
+  </data>
+  <data name="Home_AllTours" xml:space="preserve">
+    <value>All tours</value>
+  </data>
+  <data name="Home_RoleDirector" xml:space="preserve">
+    <value>Director</value>
+  </data>
+  <data name="Home_RoleDesigner" xml:space="preserve">
+    <value>Designer</value>
+  </data>
+  <data name="Home_BestLabel" xml:space="preserve">
+    <value>We are the best</value>
+  </data>
+  <data name="Home_BestTitle" xml:space="preserve">
+    <value>See what makes us the best in travel and tourism</value>
+  </data>
+  <data name="Home_BestText" xml:space="preserve">
+    <value>Stay informed and safe</value>
+  </data>
+  <data name="Home_Benefit1Title" xml:space="preserve">
+    <value>Best price</value>
+  </data>
+  <data name="Home_Benefit1Text" xml:space="preserve">
+    <value>Unbeatable prices for unforgettable adventures.</value>
+  </data>
+  <data name="Home_Benefit2Title" xml:space="preserve">
+    <value>Global reach</value>
+  </data>
+  <data name="Home_Benefit2Text" xml:space="preserve">
+    <value>Explore anywhere with our worldwide coverage.</value>
+  </data>
+  <data name="Home_Benefit3Title" xml:space="preserve">
+    <value>Fastest booking</value>
+  </data>
+  <data name="Home_Benefit3Text" xml:space="preserve">
+    <value>Book your next trip in just a few steps.</value>
+  </data>
+  <data name="Home_Benefit4Title" xml:space="preserve">
+    <value>Expert guidance</value>
+  </data>
+  <data name="Home_Benefit4Text" xml:space="preserve">
+    <value>Feel the difference that expert guidance makes.</value>
+  </data>
+  <data name="Home_VisaLabel" xml:space="preserve">
+    <value>Visa services</value>
+  </data>
+  <data name="Home_VisaTitle" xml:space="preserve">
+    <value>Your trusted partner for hassle-free visa services</value>
+  </data>
 </root>

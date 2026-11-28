@@ -1,0 +1,59 @@
+@page
+@model Celestial.WebClient.Pages.Admin.MessagesModel
+@{
+    ViewData["Title"] = L["Admin_Messages"];
+    ViewData["Subtitle"] = L["Admin_MessagesSubtitle"];
+}
+
+<partial name="_AdminStatus" model="Model"/>
+
+<div class="ad-card">
+    <div class="ad-card-head">
+        <h2>@L["Admin_Messages"]</h2>
+        <div class="ad-card-tools">
+            <span class="ad-cell-sub">@L["Admin_TotalRecords"]: @Model.Items.Count</span>
+        </div>
+    </div>
+
+    @if (Model.Items.Count == 0)
+    {
+        <div class="ad-empty"><i class="bi bi-envelope"></i>@L["Admin_NoMessages"]</div>
+    }
+    else
+    {
+        <div class="ad-table-wrap">
+            <table class="ad-table">
+                <thead>
+                <tr>
+                    <th>@L["Admin_Name"]</th>
+                    <th>@L["Admin_Email"]</th>
+                    <th>@L["Admin_Message"]</th>
+                    <th>@L["Admin_Date"]</th>
+                    <th>@L["Admin_Actions"]</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var message in Model.Items)
+                {
+                    <tr>
+                        <td class="ad-cell-title">@message.Name</td>
+                        <td class="ad-cell-sub">
+                            <a href="mailto:@message.Email">@message.Email</a>
+                        </td>
+                        <td style="max-width:460px">@message.Message</td>
+                        <td class="ad-cell-sub">@message.CreatedAt.ToLocalizedDateString()</td>
+                        <td>
+                            <form method="post" asp-page-handler="Remove" data-confirm="@L["Admin_ConfirmDelete"]">
+                                <input type="hidden" name="id" value="@message.Id"/>
+                                <button type="submit" class="ad-btn ad-btn-ghost ad-btn-sm" title="@L["Admin_Delete"]">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

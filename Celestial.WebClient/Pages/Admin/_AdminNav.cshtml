@@ -1,0 +1,64 @@
+@using Celestial.WebClient.Pages.Admin
+@model AdminNavModel
+@{
+    // صفحه‌ی جاری از مسیر Razor Page گرفته می‌شود تا آیتم فعال مشخص شود
+    var current = (ViewContext.RouteData.Values["page"] as string ?? string.Empty).ToLowerInvariant();
+
+    string Active(string page)
+    {
+        return current == page.ToLowerInvariant() ? "ad-nav-link active" : "ad-nav-link";
+    }
+}
+
+<div class="ad-nav-title">@L["Admin_NavOverview"]</div>
+
+<a class="@Active("/Admin/Index")" asp-page="/Admin/Index">
+    <i class="bi bi-grid-1x2"></i> @L["Admin_Dashboard"]
+</a>
+<a class="@Active("/Admin/Bookings")" asp-page="/Admin/Bookings">
+    <i class="bi bi-journal-check"></i> @L["Admin_Bookings"]
+    @if (Model.PendingBookings > 0)
+    {
+        <span class="ad-nav-badge">@Model.PendingBookings</span>
+    }
+</a>
+<a class="@Active("/Admin/Travelers")" asp-page="/Admin/Travelers">
+    <i class="bi bi-people"></i> @L["Admin_Travelers"]
+</a>
+
+<div class="ad-nav-title">@L["Admin_NavCatalog"]</div>
+
+<a class="@Active("/Admin/Tours")" asp-page="/Admin/Tours">
+    <i class="bi bi-suitcase2"></i> @L["Admin_Tours"]
+</a>
+<a class="@Active("/Admin/Hotels")" asp-page="/Admin/Hotels">
+    <i class="bi bi-building"></i> @L["Admin_Hotels"]
+</a>
+<a class="@Active("/Admin/Visas")" asp-page="/Admin/Visas">
+    <i class="bi bi-passport"></i> @L["Admin_Visas"]
+</a>
+
+<div class="ad-nav-title">@L["Admin_NavContent"]</div>
+
+<a class="@Active("/Admin/Blogs")" asp-page="/Admin/Blogs">
+    <i class="bi bi-newspaper"></i> @L["Admin_Blogs"]
+</a>
+<a class="@Active("/Admin/Faqs")" asp-page="/Admin/Faqs">
+    <i class="bi bi-patch-question"></i> @L["Admin_Faqs"]
+</a>
+<a class="@Active("/Admin/Comments")" asp-page="/Admin/Comments">
+    <i class="bi bi-chat-square-text"></i> @L["Admin_Comments"]
+    @if (Model.PendingComments > 0)
+    {
+        <span class="ad-nav-badge">@Model.PendingComments</span>
+    }
+</a>
+
+<div class="ad-nav-title">@L["Admin_NavCommunication"]</div>
+
+<a class="@Active("/Admin/Messages")" asp-page="/Admin/Messages">
+    <i class="bi bi-envelope-open"></i> @L["Admin_Messages"]
+</a>
+<a class="@Active("/Admin/Newsletter")" asp-page="/Admin/Newsletter">
+    <i class="bi bi-send"></i> @L["Admin_Newsletter"]
+</a>

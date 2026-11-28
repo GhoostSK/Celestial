@@ -18,12 +18,19 @@ public class VisaRepository(MainDbContext dbContext) : RepositoryBase<Core.DAL.M
     public async Task<List<Core.DAL.Model.Visa.Visa>> GetVisaList(int pageNumber = 1, int pageSize = 10,
         CancellationToken cancellationToken = default)
     {
-        var query = TableNoTracking.IgnoreQueryFilters();
+        // ویزاهای حذف‌شده نباید در فهرست عمومی دیده شوند
+        var query = TableNoTracking.Where(p => !p.IsDeleted);
 
         return await query
+            .OrderBy(p => p.Id)
             .Skip((pageNumber - 1) * pageSize)
             .Take(pageSize)
             .ToListAsync(cancellationToken);
+    }
+
+    public async Task<int> GetVisaCount(CancellationToken cancellationToken)
+    {
+        return await TableNoTracking.CountAsync(p => !p.IsDeleted, cancellationToken);
     }
 
     public async Task<Core.DAL.Model.Visa.Visa?> GetVisaById(long visaId, CancellationToken cancellationToken)

@@ -49,6 +49,35 @@ public static class DateTimeExtensions
         return dateTimeOffset.LocalDateTime.ToLocalizedDateString();
     }
 
+    /// <summary>برچسب کوتاه «ماه سال» شمسی؛ برای محور نمودارهای پنل مدیریت.</summary>
+    public static string ToShamsiMonthLabel(this DateTime dateTime)
+    {
+        try
+        {
+            return $"{monthNames[pc.GetMonth(dateTime) - 1]} {pc.GetYear(dateTime) % 100:00}";
+        }
+        catch
+        {
+            return dateTime.ToString("MMM", CultureInfo.InvariantCulture);
+        }
+    }
+
+    /// <summary>شماره‌ی روز ماه در تقویم زبان جاری؛ برای کارت‌های تاریخ‌دار قالب.</summary>
+    public static string ToLocalizedDayNumber(this DateTime dateTime)
+    {
+        return IsPersianCulture()
+            ? pc.GetDayOfMonth(dateTime).ToString(CultureInfo.CurrentUICulture)
+            : dateTime.Day.ToString(CultureInfo.CurrentUICulture);
+    }
+
+    /// <summary>نام ماه در تقویم زبان جاری.</summary>
+    public static string ToLocalizedMonthName(this DateTime dateTime)
+    {
+        return IsPersianCulture()
+            ? monthNames[pc.GetMonth(dateTime) - 1]
+            : dateTime.ToString("MMM", CultureInfo.CurrentUICulture);
+    }
+
     private static bool IsPersianCulture()
     {
         return CultureInfo.CurrentUICulture.TwoLetterISOLanguageName

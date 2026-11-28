@@ -1,4 +1,5 @@
 ﻿using Celestial.WebClient.Services.ApiClients.Account;
+using Celestial.WebClient.Services.ApiClients.Admin;
 using Celestial.WebClient.Services.ApiClients.Base;
 using Celestial.WebClient.Services.ApiClients.Blog;
 using Celestial.WebClient.Services.ApiClients.Booking;
@@ -21,6 +22,7 @@ public static class ServiceCollectionExtensions
 {
     public static IServiceCollection AddWebClientServices(this IServiceCollection services, IConfiguration config)
     {
+        services.Configure<SiteContactOptions>(config.GetSection(SiteContactOptions.SectionName));
         services.AddHttpContextAccessor();
         services.AddMemoryCache();
         services.AddScoped<IUserSessionService, UserSessionService>();
@@ -29,6 +31,7 @@ public static class ServiceCollectionExtensions
 
         // API clients
         services.AddScoped<AccountApiClient>();
+        services.AddScoped<AdminApiClient>();
         services.AddScoped<BlogApiClient>();
         services.AddScoped<BookingApiClient>();
         services.AddScoped<CommentApiClient>();
@@ -43,6 +46,7 @@ public static class ServiceCollectionExtensions
 
         // Application services
         services.AddScoped<IAccountService, AccountService>();
+        services.AddScoped<IAdminService, AdminService>();
         services.AddScoped<IBlogService, BlogService>();
         services.AddScoped<IBookingService, BookingService>();
         services.AddScoped<ICommentService, CommentService>();

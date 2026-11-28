@@ -1,3 +1,4 @@
+using Celestial.WebClient.Services.Authentication;
 using Celestial.WebClient.Services.DTO;
 using Celestial.WebClient.Services.Extensions;
 using Celestial.WebClient.Services.Interface;
@@ -6,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Celestial.WebClient.Pages.Account;
 
-public class RegisterModel(IAccountService accountService) : PageModel
+public class RegisterModel(IAccountService accountService, IUserSessionService userSession) : PageModel
 {
     public string CurrentLanguage { get; private set; } = GetCurrentLang.Execute();
 
@@ -35,7 +36,20 @@ public class RegisterModel(IAccountService accountService) : PageModel
             return Page();
         }
 
-        // پس از ثبت‌نام باید شماره تلفن تأیید شود
-        return RedirectToPage("/Account/ConfirmPhone", new { userName = Input.UserName, sendCode = true });
+        // تأیید شماره تلفن فعلاً غیرفعال است، پس کاربر بلافاصله وارد حساب خود می‌شود
+        var login = await accountService.LoginAsync(new LoginReqDto
+        {
+            Language = CurrentLanguage,
+            UserName = Input.UserName,
+            Password = Input.Password,
+            RememberMe = true
+        });
+
+        if (login.HasError || string.IsNullOrWhiteSpace(login.Token))
+            return RedirectToPage("/Account/Login");
+
+        await userSession.SignInAsync(login.Token, true);
+
+        return RedirectToPage("/Index");
     }
 }

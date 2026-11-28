@@ -1,0 +1,73 @@
+@page
+@using System.Globalization
+@model Celestial.WebClient.Pages.Admin.TravelersModel
+@{
+    ViewData["Title"] = L["Admin_Travelers"];
+    ViewData["Subtitle"] = L["Admin_TravelersSubtitle"];
+}
+
+<partial name="_AdminStatus" model="Model"/>
+
+<div class="ad-card">
+    <div class="ad-card-head">
+        <h2>@L["Admin_Travelers"]</h2>
+        <div class="ad-card-tools">
+            <form method="get" class="d-flex gap-2">
+                <input class="form-control" name="search" value="@Model.Search" placeholder="@L["Admin_SearchUser"]"/>
+                <button type="submit" class="ad-btn ad-btn-sm"><i class="bi bi-search"></i></button>
+            </form>
+        </div>
+    </div>
+
+    @if (Model.Items.Count == 0)
+    {
+        <div class="ad-empty"><i class="bi bi-people"></i>@L["Admin_NoUsers"]</div>
+    }
+    else
+    {
+        <div class="ad-table-wrap">
+            <table class="ad-table">
+                <thead>
+                <tr>
+                    <th>@L["Admin_User"]</th>
+                    <th>@L["Account_UserName"]</th>
+                    <th>@L["Booking_PhoneNumber"]</th>
+                    <th>@L["Admin_Email"]</th>
+                    <th>@L["Admin_Roles"]</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var user in Model.Items)
+                {
+                    <tr>
+                        <td class="ad-cell-title">@user.FullName</td>
+                        <td class="ad-cell-sub">@user.UserName</td>
+                        <td class="ad-cell-sub">@(string.IsNullOrWhiteSpace(user.PhoneNumber) ? "—" : user.PhoneNumber)</td>
+                        <td class="ad-cell-sub">@(string.IsNullOrWhiteSpace(user.Email) ? "—" : user.Email)</td>
+                        <td>
+                            @if (user.Roles.Count == 0)
+                            {
+                                <span class="ad-badge is-cancelled">@L["Admin_RoleUser"]</span>
+                            }
+                            else
+                            {
+                                foreach (var role in user.Roles)
+                                {
+                                    <span class="ad-badge is-info">@role</span>
+                                }
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+
+        <partial name="_AdminPager" model="@(new AdminPagerModel
+                                           {
+                                               Pagination = Model.Pagination,
+                                               PageName = "/Admin/Travelers",
+                                               RouteValues = Model.FilterRouteValues
+                                           })"/>
+    }
+</div>

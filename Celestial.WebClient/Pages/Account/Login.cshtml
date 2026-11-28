@@ -45,15 +45,6 @@
                         <div class="alert alert-warning">@Model.ErrorMessage</div>
                     }
 
-                    @if (Model.RequiresPhoneConfirmation)
-                    {
-                        <a class="view-btn three mb-25 d-inline-block"
-                           asp-page="/Account/ConfirmPhone"
-                           asp-route-userName="@Model.Input.UserName">
-                            <span>@L["Account_ConfirmPhoneTitle"]</span>
-                        </a>
-                    }
-
                     <form method="post">
                         <input type="hidden" asp-for="ReturnUrl"/>
 

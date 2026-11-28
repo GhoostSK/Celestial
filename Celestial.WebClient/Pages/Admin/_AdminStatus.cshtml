@@ -1,0 +1,8 @@
+@model Celestial.WebClient.Pages.Admin.AdminPageModel
+@if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+{
+    <div class="alert @(Model.StatusIsError ? "alert-danger" : "alert-success") mb-3">
+        <i class="bi @(Model.StatusIsError ? "bi-exclamation-triangle" : "bi-check-circle")"></i>
+        @Model.StatusMessage
+    </div>
+}
